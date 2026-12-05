@@ -14,14 +14,14 @@
 <meta name="apple-mobile-web-app-title" content="SPGo 🧩 (full)">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest_full.json">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grey+Qo&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grey+Qo&family=Crimson+Pro:ital,wght@0,400;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #04042A; font-family: 'Cinzel', serif; overflow: hidden; }
-#header { padding: 12px 40px 8px; background: #04042A; z-index: 10; position: relative; }
-h1 { color: #CCFF00; font-size: 20px; letter-spacing: 0.2em; text-align: center; margin-bottom: 2px; }
-.sub { text-align: center; color: rgba(255,255,255,0.3); font-family: 'Grey Qo', cursive; font-size: 14px; margin-bottom: 6px; }
-#legend { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 4px 40px 6px; }
+html, body { background: #04042A; font-family: 'Cinzel', serif; overflow-x: hidden; }
+#screen-structure { padding: 0 !important; animation: none; background: #04042A; }
 .leg { display: flex; align-items: center; gap: 6px; font-family: serif; font-size: 10px; color: rgba(255,255,255,0.5); }
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }
 #collapsible { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 4px 40px 6px; }
@@ -60,7 +60,7 @@ h1 { color: #CCFF00; font-size: 20px; letter-spacing: 0.2em; text-align: center;
 #mag-label { font-size: 12px; font-family: 'Cinzel', serif; color: rgba(255,255,255,0.7); }
 #mag-btn.active #mag-label { color: #FFE000; text-shadow: 0 0 8px #FFE000; }
 #wrap { position: relative; overflow: hidden; width: 100%;
-  height: calc(100vh - 120px); cursor: grab; user-select: none;
+  height: 78vh; height: 78svh; min-height: 360px; cursor: grab; user-select: none;
   background: #020318;
   border-top: 1px solid rgba(100,120,255,0.15);
   border-bottom: 1px solid rgba(100,120,255,0.15); }
@@ -68,17 +68,9 @@ h1 { color: #CCFF00; font-size: 20px; letter-spacing: 0.2em; text-align: center;
 #canvas { transform-origin: 0 0; overflow: visible; }
 svg { display: block; overflow: visible; }
 
-/* ── Collapse button ── */
-#collapse-btn { display:none; width:100%; background:none; border:none;
-  color:rgba(255,255,255,0.45); font-size:16px; cursor:pointer; padding:2px 0 4px;
-  text-align:center; font-family:'Cinzel',serif; }
-#collapsible { overflow:hidden; transition:max-height 0.3s ease; max-height:200px; }
 
 /* ── Mobile ── */
 @media (max-width:768px) {
-  #collapse-btn { display:block; }
-  h1 { font-size: 15px; }
-  .sub { font-size: 11px; }
   .leg { font-size: 13px; }
   .sw { width: 20px; height: 13px; }
   #controls button { font-size: 15px; padding: 6px 16px; }
@@ -86,14 +78,15 @@ svg { display: block; overflow: visible; }
   #mag-icon { font-size: 17px; }
   #mag-label { font-size: 15px; }
   #controls { gap: 10px; flex-wrap: wrap; }
-  #wrap { height: calc(100vh - 56px); }
 }
+#st-more { display: none; }
+body.st-canvas-more .sp-more:not(#st-more) { display: none !important; }
+body.st-canvas-more #st-more { display: flex; }
 </style>
 </head>
-<body>
-<div id="header">
-  <h1>SPGo Structure</h1>
-  <button id="collapse-btn" onclick="toggleHeader()">⌃ Hide</button>
+<body data-rail-solo>
+<div class="screen active" id="screen-structure" data-screen-name="Structure">
+  <div class="sp-header" data-header="app-header.txt" data-name="SPGo Structure" data-logo="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png" data-sub=""></div>
   <div id="collapsible">
     <div class="leg"><div class="sw" style="background:#000073;border-color:#00BFFF;"></div>Hub</div>
     <div class="leg"><div class="sw" style="background:#0CDD08;border-color:#09AA05;"></div>Portal</div>
@@ -112,12 +105,10 @@ svg { display: block; overflow: visible; }
       <span id="mag-label">Off</span>
     </div>
   </div>
-  
-<div style="text-align:center;margin-top:4px;padding-bottom:4px;">
-  <button id="export-btn" onclick="exportSVG()" style="background:rgba(255,220,0,0.12);border:1px solid rgba(255,220,0,0.35);color:#FFE000;font-family:'Cinzel',serif;font-size:11px;padding:3px 16px;border-radius:20px;cursor:pointer;">
-    Save as SVG
-  </button>
-</div>
+  <div id="wrap">
+    <div id="canvas"><svg id="diagram"></svg></div>
+  </div>
+  <div class="sp-footer" data-stat="visits_structure"></div>
 </div>
 <div id="mag-modal-backdrop">
   <div id="mag-modal">
@@ -129,11 +120,16 @@ svg { display: block; overflow: visible; }
     <button onclick="closeMagModal()">Got it — Close</button>
   </div>
 </div>
-<div id="wrap">
-  <div id="canvas"><svg id="diagram"></svg></div>
-</div>
 
 <script>
+// Hooks that the shared core may call (this page has no login)
+function applyTierGating() {} function applyFsSubscriberGating() {} function guestLogin() {} function showIdInput() {} function loginWithId() {}
+function handleGoogleLogin() {} function initGoogleAuth() {} function getTimeGreeting() { return ''; }
+</script>
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-core.js"></script>
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-extras.js"></script>
+<script>
+(function () {
 // ── UNIVERSAL RULES ───────────────────────────────────────────────────────────
 const TYPE = {
   'Hub':           { bg:'#000073', name1:'#ffffff', border:'#00BFFF', shadow:'rgba(0,191,255,0.5)'   },
@@ -574,9 +570,21 @@ function build() {
   });
 }
 
+if (typeof window.gasJsonp !== 'function' && typeof GAS_URL !== 'undefined') {
+  window.gasJsonp = function (params, ok, fail, ms) {
+    const cb = 'stcb' + Date.now() + Math.floor(Math.random() * 1000), s = document.createElement('script');
+    const t = setTimeout(() => { cleanup(); fail && fail(); }, ms || 15000);
+    function cleanup() { clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = d => { cleanup(); ok && ok(d); };
+    s.onerror = () => { cleanup(); fail && fail(); };
+    s.src = GAS_URL + '?' + params + '&callback=' + cb; document.head.appendChild(s);
+  };
+}
+
 Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   showProblems();
   build();
+  if (window.SPGo && SPGo.footer) SPGo.footer();
 
   // ── Pan & Zoom engine ────────────────────────────────────────────────────
   const wrap   = document.getElementById('wrap');
@@ -592,7 +600,27 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     const ity = Math.round(ty);
     canvas.style.transform = `translate(${itx}px,${ity}px) scale(${scale})`;
     document.getElementById('zoom-label').textContent = Math.round(scale*100)+'%';
+    updateMore();
   }
+
+  // ── Floating "more below" arrow for the diagram (same look as the other apps: class sp-more) ──
+  const more = document.createElement('button');
+  more.type = 'button'; more.id = 'st-more'; more.className = 'sp-more'; more.setAttribute('aria-label', 'Show what is below');
+  more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>';
+  document.body.appendChild(more);
+  function updateMore() {
+    const svgH = parseFloat(svg.getAttribute('height')) || 0;
+    const hidden = (svgH * scale + ty) - wrap.clientHeight;          // how much of the diagram is still below the visible frame
+    document.body.classList.toggle('st-canvas-more', hidden > 40);
+  }
+  more.addEventListener('click', e => {
+    e.stopPropagation();
+    const svgH = parseFloat(svg.getAttribute('height')) || 0;
+    const hidden = (svgH * scale + ty) - wrap.clientHeight;
+    ty -= Math.min(hidden, Math.round(wrap.clientHeight * 0.7));
+    applyTransform();
+  });
+  window.addEventListener('resize', () => { fitToScreen(); });
 
   function fitToScreen() {
     const svgW = parseFloat(svg.getAttribute('width'))  || 2000;
@@ -688,29 +716,6 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   // Initial fit
   fitToScreen();
 
-  // ── Collapsible header (mobile) ──
-  let headerOpen = true;
-  window.toggleHeader = function() {
-    headerOpen = !headerOpen;
-    const col = document.getElementById('collapsible');
-    const btn = document.getElementById('collapse-btn');
-    col.style.maxHeight = headerOpen ? '200px' : '0';
-    btn.textContent = headerOpen ? '⌃ Hide' : '⌄ Show';
-    // Recalc wrap height after transition
-    setTimeout(() => {
-      const hh = document.getElementById('header').offsetHeight;
-      document.getElementById('wrap').style.height = (window.innerHeight - hh) + 'px';
-      if (!headerOpen) fitToScreen();
-    }, 320);
-  };
-
-  // ── Fix wrap height dynamically ──
-  function recalcWrap() {
-    const hh = document.getElementById('header').offsetHeight;
-    document.getElementById('wrap').style.height = (window.innerHeight - hh) + 'px';
-  }
-  window.addEventListener('resize', () => { recalcWrap(); fitToScreen(); });
-  recalcWrap();
 
   // ── Magnifier mode ──
   let magMode = false;
@@ -901,46 +906,35 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   });
 
 
+  // ── Save: the floating camera (shared button) calls this. Downloads the whole diagram as one SVG, logos embedded so it also works offline ──
+  function toDataUrl(u) {
+    return fetch(u, { mode: 'cors' }).then(r => r.blob()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => res(null); f.readAsDataURL(b); })).catch(() => null);
+  }
   window.exportSVG = function() {
-    var svgEl = document.getElementById('diagram');
-    var svgW = parseFloat(svgEl.getAttribute('width'));
-    var svgH = parseFloat(svgEl.getAttribute('height'));
-    var btn = document.getElementById('export-btn');
-    btn.textContent = 'Saving...';
-    btn.disabled = true;
-
-    // Serialize the SVG to a string
-    var str = new XMLSerializer().serializeToString(svgEl);
-
-    // Ensure xmlns is present
-    if (str.indexOf('xmlns=') === -1) {
-      str = str.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-    }
-
-    // Fix bare & that XMLSerializer may leave in attribute values / text nodes
-    // (e.g. from emoji tspan content or data-url attributes with query strings)
-    // Replace & that are NOT already part of a valid XML entity reference
+    const svgEl = document.getElementById('diagram');
+    const svgW = parseFloat(svgEl.getAttribute('width'));
+    const svgH = parseFloat(svgEl.getAttribute('height'));
+    let str = new XMLSerializer().serializeToString(svgEl);
+    if (str.indexOf('xmlns=') === -1) str = str.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
     str = str.replace(/&(?![a-zA-Z#][a-zA-Z0-9#]*;)/g, '&amp;');
-
-    // Build background rect + font import using CDATA to avoid XML entity issues
-    var inject = '<rect width="' + svgW + '" height="' + svgH + '" fill="#04042A"/>'
-      + '<defs><style><![CDATA['
-      + '@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grey+Qo");'
-      + 'text,tspan{font-display:swap;}'
-      + ']]></style></defs>';
-
-    // Insert right after the opening <svg ...> tag
-    str = str.replace(/(<svg[^>]*>)/, '$1' + inject);
-
-    var blob = new Blob([str], {type: 'image/svg+xml;charset=utf-8'});
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'SPGo-Structure-Full.svg';
-    document.body.appendChild(a); a.click();
-    document.body.removeChild(a); URL.revokeObjectURL(a.href);
-    btn.textContent = 'Save as SVG';
-    btn.disabled = false;
+    const urls = Array.from(new Set((str.match(/href="(https?:[^"]+)"/g) || []).map(s => s.slice(6, -1))));
+    return Promise.all(urls.map(u => toDataUrl(u.replace(/&amp;/g, '&')).then(d => [u, d]))).then(pairs => {
+      pairs.forEach(([u, d]) => { if (d) str = str.split('href="' + u + '"').join('href="' + d + '"'); });
+      const inject = '<rect width="' + svgW + '" height="' + svgH + '" fill="#04042A"/>'
+        + '<defs><style><![CDATA[@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grey+Qo");text,tspan{font-display:swap;}]]></style></defs>';
+      str = str.replace(/(<svg[^>]*>)/, '$1' + inject);
+      const blob = new Blob([str], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const t = new Date(), p2 = n => (n < 10 ? '0' : '') + n;
+      a.download = 'SPGo-Structure-' + t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + '-' + p2(t.getHours()) + p2(t.getMinutes()) + '.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
   };
+  // the shared camera button: save the whole diagram instead of a photo of the screen
+  window.spShotOverride = function () { window.exportSVG(); return true; };
+
   // Click outside mag panel closes it
   document.addEventListener('click', () => {
     if (magMode && magOpen) closeMag();
@@ -949,6 +943,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   wrap.addEventListener('wheel', closeMag, {passive:true});
 
 });
+})();
 </script>
 
 <script>
