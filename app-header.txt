@@ -1,0 +1,7 @@
+# app-header.txt (Structure) — what the standard HEADER shows on the Structure page.
+# Header = app name, app logo, section name (fonts / sizes / colours are in Go5.SHARED/header.txt).
+# Format:   name | text      One line each. # = note. Keep the  |  . Logo = a DIRECT image link.
+# ⚠ If a line is wrong or missing the page uses the built-in text, nothing breaks.
+name | SPGo Structure
+logo | https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png
+sub | 
