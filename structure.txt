@@ -1,0 +1,474 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  SPGo STRUCTURE  —  structure.txt   (edit this file, NOT index.html)
+# ═══════════════════════════════════════════════════════════════════════════════
+#  One BLOCK per box. A block starts with the box's ID in [square brackets], followed by lines  "name | value".
+#  Lines starting with # are notes and are ignored. Blank lines are fine. Order of boxes inside the same parent = order here.
+#
+#  FIELDS (all optional except type and, for every box except the first, parent):
+#    parent  | ID of the box this one hangs under (blank for the very first box B0).
+#              !! If you CHANGE an ID in [brackets], also change "parent | …" in its children. Use "shown id" to change only what is displayed.
+#    shown id| text printed in grey at the top-left of the box. If missing, the ID in [brackets] is printed.
+#    type    | Hub / Portal / External Link / In-app Tool / Screen        (decides the colour)
+#    status  | Live or Soon          (Soon = faded, "SOON" tag, not clickable)
+#    emoji   | emoji printed before the title
+#    title   | the main name (write \n for a line break)
+#    alias   | the second, handwritten-style name (e.g. Ajisai)
+#    alias color | colour of the alias, e.g. #ccff00 (default lime)
+#    gate    | the 🔒 note under the box (e.g. col M, Subscription)
+#    link    | web address opened when the box is clicked
+#    image   | logo image address. Put one "image |" line per picture (several lines = several pictures side by side)
+#
+#  Box size and text sizes follow the level automatically (level 0 = B0, level 1 = its children, and so on).
+#  If something in this file is wrong (unknown parent, duplicate ID, bad type…), a red note appears at the top of the page telling you the line.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# level 0
+[B0]
+type | Hub
+status | Live
+title | Super Portal
+alias | Go 五
+link | https://sites.google.com/view/Superportalgo/
+image | https://i.postimg.cc/fRdF8YCj/Hibiscus_orange_5.png
+
+# — level 1
+[P1]
+parent | B0
+type | Portal
+status | Live
+emoji | 📅
+title | 擇日 Date Selection
+alias | Ajisai
+image | https://i.postimg.cc/kD3H57dt/Ajisai-Portal-2Heads.png
+
+# — — level 2
+[P1.T1]
+parent | P1
+type | In-app Tool
+status | Soon
+title | Today Snapshot
+
+# — — level 2
+[P1.T2]
+parent | P1
+type | In-app Tool
+status | Soon
+emoji | 🕒
+title | Current Hour
+
+# — — level 2
+[P1.T3]
+parent | P1
+type | In-app Tool
+status | Soon
+emoji | ⏳
+title | FS Charts For DS
+
+# — — level 2
+[P1.T4]
+parent | P1
+type | In-app Tool
+status | Live
+emoji | 📅
+title | Monthly Calendar
+
+# — — level 2
+[P1.T5]
+parent | P1
+type | In-app Tool
+status | Live
+emoji | 💇🏻‍♀️
+title | Tibetan Haircut Advice
+link | https://spgo5.github.io/Go5.DSSKami/
+image | https://i.postimg.cc/Jn0gckSD/Boddhisattva-cutting-hai.png
+
+# — — level 2
+[P1.S1]
+parent | P1
+type | External Link
+status | Live
+emoji | 💠
+title | DS (iii) Ajisai
+link | https://sites.google.com/view/dsiiiajisai
+image | https://i.postimg.cc/15ky2Vyf/ajisai-DS.png
+
+# — — level 2
+[P1.S2]
+parent | P1
+type | External Link
+status | Live
+emoji | 〇
+title | Auxiliary Stars
+alias | Sora
+link | https://sites.google.com/view/auxiliarystarssora
+
+# — — level 2
+[P1.S3]
+parent | P1
+type | External Link
+status | Live
+emoji | 🔤
+title | Chn (i)
+alias | Ginkgo
+link | https://sites.google.com/view/chniginkgo
+image | https://i.postimg.cc/fRm85t91/Ginkgo-Chn-i.png
+
+# — level 1
+[H1]
+parent | B0
+type | Hub
+status | Live
+title | ☯️ 奇門遁甲 QMDJ\n🔮 占卜  Divination
+image | https://i.postimg.cc/SRYGBpwy/QMDJ-i-Botan.png
+image | https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png
+
+# — — level 2
+[H1.H1]
+parent | H1
+type | Hub
+status | Live
+emoji | ☯️
+title | 奇門遁甲 QMDJ
+image | https://i.postimg.cc/SRYGBpwy/QMDJ-i-Botan.png
+
+# — — — level 3
+[H1.H1.S1]
+parent | H1.H1
+type | External Link
+status | Live
+title | QMDJ (i)
+alias | Botan
+link | https://sites.google.com/view/qmdjibotan
+image | https://i.postimg.cc/SRYGBpwy/QMDJ-i-Botan.png
+
+# — — — level 3
+[H1.H1.S2]
+parent | H1.H1
+type | External Link
+status | Live
+title | QMDJ (ii)
+alias | Take
+link | https://sites.google.com/view/qmdjiitake
+
+# — — — level 3
+[H1.H1.S3]
+parent | H1.H1
+type | External Link
+status | Live
+title | QMDJ (iii)
+alias | Shoubu
+link | https://sites.google.com/view/qmdjiiishoubu
+image | https://i.postimg.cc/0ygb2Fbw/Iris-Shobu-logo-web.png
+
+# — — — level 3
+[H1.H1.S4]
+parent | H1.H1
+type | External Link
+status | Live
+title | QMDJ (iv)
+alias | Tsubaki
+link | https://sites.google.com/view/qmdjivtsubaki
+image | https://i.postimg.cc/vHr8vzQj/Tsubaki-3.png
+
+# — — — level 3
+[H1.H1.S5]
+parent | H1.H1
+type | External Link
+status | Live
+title | QMDJ (v)
+alias | Mizuka
+link | https://sites.google.com/view/qmdjvmizuka
+image | https://i.postimg.cc/15ybjZP5/Mizuka.png
+
+# — — level 2
+[H1.P1]
+parent | H1
+type | Portal
+status | Live
+emoji | 🔮
+title | 占卜 Divination Portal
+alias | Tsutsuji
+image | https://i.postimg.cc/Qd3Ts8C0/tsutsuji_2.png
+
+# — — — level 3
+[H1.P1.T1]
+parent | H1.P1
+type | In-app Tool
+status | Live
+emoji | 🎲
+title | Dice Roller
+alias | Saikoro
+link | https://spgo5.github.io/Go5.DiceRoller/
+image | https://i.postimg.cc/2Sw1KPTF/2-d6.png
+
+# — — — level 3
+[H1.P1.T2]
+parent | H1.P1
+type | In-app Tool
+status | Live
+emoji | 🔮
+title | 觀音靈簽 Guan Yin Oracle
+alias | GYO
+link | https://spgo5.github.io/Go5.GYO/
+image | https://i.postimg.cc/cLc0dSD1/Kwan-Yin.png
+
+# — — — level 3
+[H1.P1.T3]
+parent | H1.P1
+type | In-app Tool
+status | Soon
+emoji | 🔮
+title | 郭璞數 Oracle
+alias | GFO
+link | https://spgo5.github.io/Go5.GFO/
+
+# — — — level 3
+[H1.P1.T4]
+parent | H1.P1
+type | In-app Tool
+status | Soon
+title | Fortune Wheel
+alias | Fukubiki
+link | https://spgo5.github.io/Go5.FW/
+
+# — — — level 3
+[H1.P1.S1]
+parent | H1.P1
+type | External Link
+status | Live
+title | Divination (i)
+alias | Tsutsuji
+link | https://sites.google.com/view/divinationitsutsuji
+image | https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png
+
+# — level 1
+[H2]
+parent | B0
+type | Hub
+status | Live
+emoji | 🎭
+title | Individual Life Study
+image | https://i.postimg.cc/TwN0qW23/Rose-Thao-Dien-Mam-03-26.png
+image | https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png
+
+# — — level 2
+[H2.H1]
+parent | H2
+type | Hub
+status | Live
+emoji | 🌹
+title | 八字 Bazi
+alias | Bara
+image | https://i.postimg.cc/TwN0qW23/Rose-Thao-Dien-Mam-03-26.png
+
+# — — — level 3
+[H2.H1.P1]
+parent | H2.H1
+type | Portal
+status | Live
+title | 2Hs Subportal
+alias | Ran-Yuri
+link | https://spgo5.github.io/Go5.2Hs/
+image | https://i.postimg.cc/MZsnjcLC/Blue-Orchid-Web-Email.png
+image | https://i.postimg.cc/K8kWmKK7/Kisuge-single-web-email.png
+
+# — — — — level 4
+[H2.H1.P1.T1]
+parent | H2.H1.P1
+type | Screen
+status | Live
+emoji | ⚡
+title | Quickly locate your 2Hs
+image | https://i.postimg.cc/hvw4ZmWx/MOTH-orchid-WHITE-web-email.png
+
+# — — — — level 4
+[H2.H1.P1.T2]
+parent | H2.H1.P1
+type | Screen
+status | Live
+emoji | 🔍
+title | Find your 2Hs
+image | https://i.postimg.cc/5tVbTphW/MOTH-orchid-pink-web-email.png
+
+# — — — — level 4
+[H2.H1.P1.T3]
+parent | H2.H1.P1
+type | External Link
+status | Live
+emoji | 🗂️
+title | Directory
+gate | Subscription
+image | https://i.postimg.cc/MZsnjcLC/Blue-Orchid-Web-Email.png
+
+# — — — level 3
+[H2.H1.S1]
+parent | H2.H1
+type | External Link
+status | Live
+title | Bazi (i)
+alias | Bara
+gate | col G
+link | https://sites.google.com/view/baziibara
+image | https://i.postimg.cc/5NJLmvn2/bazi_i_Bara.png
+
+# — — level 2
+[H2.P1]
+parent | H2
+type | Portal
+status | Live
+emoji | 🕉️
+title | Vedic Portal
+alias | Fuki
+image | https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png
+
+# — — — level 3
+[H2.P1.T1]
+parent | H2.P1
+type | In-app Tool
+status | Live
+title | Divisional Chart Data
+gate | col F
+image | https://i.postimg.cc/bwm6CsPv/Fuki-1.png
+
+# — — — level 3
+[H2.P1.T2]
+parent | H2.P1
+type | In-app Tool
+status | Soon
+title | Divisional Chart Images
+
+# — — — level 3
+[H2.P1.S1]
+parent | H2.P1
+type | External Link
+status | Live
+title | VA (i)
+alias | Fuki
+gate | col F
+image | https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png
+
+# — level 1
+[P2]
+parent | B0
+type | Portal
+status | Live
+emoji | 🏘️
+title | 風水 Fengshui
+image | https://i.postimg.cc/13SDRFLD/FS-i-Manju.png
+
+# — — level 2
+[P2.T1]
+parent | P2
+type | In-app Tool
+status | Live
+emoji | 🧭
+title | House Facing Ruler
+alias | SK Finlay
+gate | col E
+
+# — — level 2
+[P2.T2]
+parent | P2
+type | In-app Tool
+status | Live
+title | Flying Stars Charts
+gate | col E
+image | https://i.postimg.cc/nr5T0JbR/2NW1-1.png
+
+# — — level 2
+[P2.T3]
+parent | P2
+type | In-app Tool
+status | Soon
+title | FS Ready Reckoners
+alias | Ume
+image | https://i.postimg.cc/4ympFdWS/Ume-fsvii.png
+
+# — — level 2
+[P2.S1]
+parent | P2
+type | External Link
+status | Live
+title | FS (i)
+alias | Maju
+gate | col D
+link | https://sites.google.com/view/fsimanju
+image | https://i.postimg.cc/13SDRFLD/FS-i-Manju.png
+
+# — — level 2
+[P2.S2]
+parent | P2
+type | External Link
+status | Live
+title | FS (ii)
+alias | Shage
+gate | col E
+link | https://sites.google.com/view/fsiishage
+image | https://i.postimg.cc/VsSqKmq5/FS-ii-Shage.png
+
+# — — level 2
+[P2.S3]
+parent | P2
+type | External Link
+status | Live
+title | FS (iii)
+alias | Higanbana
+gate | col N
+link | https://sites.google.com/view/fsiiihiganbana
+image | https://i.postimg.cc/kG6tvH48/Higanbana.png
+
+# — — level 2
+[P2.S4]
+parent | P2
+type | External Link
+status | Live
+title | FS (iv)
+alias | Kurinso
+gate | col O
+link | https://sites.google.com/view/fsivkurinso
+image | https://i.postimg.cc/d0dgkQvX/Primula-white.png
+
+# — — level 2
+[P2.S5]
+parent | P2
+type | External Link
+status | Live
+title | FS (v)
+alias | Sokei
+gate | col D/E
+link | https://sites.google.com/view/fsvsokei
+image | https://i.postimg.cc/9M0MFXmG/FS-v-Sokei.png
+
+# — — level 2
+[P2.S6]
+parent | P2
+type | External Link
+status | Live
+title | FS (vi)
+alias | Kuchinashi
+gate | col D/E
+link | https://sites.google.com/view/fsvikuchinashi
+image | https://i.postimg.cc/qqwDTzrF/Kuchinashi.png
+
+# — level 1
+[H5]
+parent | B0
+type | External Link
+status | Live
+emoji | ☯
+title | 易經 Yi Jing
+alias | Tenjiku
+gate | col M
+link | https://sites.google.com/view/yijingitenjiku
+image | https://i.postimg.cc/g0MQdmBz/Yijing-I-tenjiku.png
+
+# — level 1
+[E.S1]
+parent | B0
+type | External Link
+status | Live
+emoji | 👤
+title | Personal Portal
+alias | Kuchinashi
+gate | col C
+image | https://i.postimg.cc/qqwDTzrF/Kuchinashi.png
