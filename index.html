@@ -8,8 +8,9 @@
 <meta property="og:title" content="SPGo 🧩 (full)">
 <meta property="og:image" content="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
-<link rel="apple-touch-icon" href="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
+<meta name="theme-color" content="#04042A">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SPGo 🧩 (full)">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,34 +32,6 @@ html, body { background: #04042A; font-family: 'Cinzel', serif; overflow-x: hidd
   font-family: 'Cinzel', serif; font-size: 12px; padding: 4px 14px; border-radius: 20px; cursor: pointer; }
 #controls button:hover { background: rgba(255,255,255,0.16); }
 #zoom-label { color: rgba(255,255,255,0.4); font-size: 11px; min-width: 42px; text-align:center; }
-#mag-modal-backdrop { position:fixed;inset:0;z-index:10010;background:rgba(2,3,24,0.75);
-  backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity 0.2s ease; }
-#mag-modal-backdrop.show { opacity:1;pointer-events:auto; }
-#mag-modal { background:linear-gradient(145deg,#0a0a3a,#15154a);
-  border:1px solid rgba(255,220,0,0.4);border-radius:16px;padding:28px 36px;
-  max-width:420px;text-align:center;box-shadow:0 0 40px rgba(255,220,0,0.2); }
-#mag-modal h3 { color:#FFE000;font-family:'Cinzel',serif;font-size:15px;
-  margin-bottom:14px;text-shadow:0 0 10px rgba(255,220,0,0.5);letter-spacing:0.1em; }
-#mag-modal p { color:rgba(255,255,255,0.8);font-family:Arial,sans-serif;font-size:13px;
-  line-height:1.8;margin-bottom:20px; }
-#mag-modal label { display:flex;align-items:center;justify-content:center;gap:8px;
-  color:rgba(255,255,200,0.7);font-family:Arial,sans-serif;font-size:12px;
-  margin-bottom:18px;cursor:pointer; }
-#mag-modal label input { accent-color:#FFE000;width:14px;height:14px; }
-#mag-modal button { background:rgba(255,220,0,0.15);border:1px solid rgba(255,220,0,0.5);
-  color:#FFE000;font-family:Arial,sans-serif;font-size:13px;padding:7px 28px;
-  border-radius:20px;cursor:pointer;transition:background 0.15s; }
-#mag-modal button:hover { background:rgba(255,220,0,0.28); }
-#mag-btn { display:flex;flex-direction:row;align-items:center;gap:5px;cursor:pointer;
-  padding:4px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.18);
-  background:rgba(255,255,255,0.08);transition:all 0.2s ease; }
-#mag-btn:hover { background: rgba(255,255,100,0.15); }
-#mag-btn.active { background: rgba(255,220,0,0.2); border-color: #FFE000;
-  box-shadow: 0 0 10px #FFE000, 0 0 20px #FFE000; }
-#mag-icon { font-size: 14px; line-height:1; }
-#mag-label { font-size: 12px; font-family: 'Cinzel', serif; color: rgba(255,255,255,0.7); }
-#mag-btn.active #mag-label { color: #FFE000; text-shadow: 0 0 8px #FFE000; }
 #wrap { position: relative; overflow: hidden; width: 100%;
   height: 78vh; height: 78svh; min-height: 360px; cursor: grab; user-select: none;
   background: #020318;
@@ -75,10 +48,21 @@ svg { display: block; overflow: visible; }
   .sw { width: 20px; height: 13px; }
   #controls button { font-size: 15px; padding: 6px 16px; }
   #zoom-label { font-size: 15px; }
-  #mag-icon { font-size: 17px; }
-  #mag-label { font-size: 15px; }
   #controls { gap: 10px; flex-wrap: wrap; }
 }
+#st-pop { position: fixed; inset: 0; z-index: 99990; display: none; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(2,3,24,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 64px 16px 24px; }
+#st-pop.show { display: flex; }
+#st-pop-box { position: relative; width: min(94vw, 620px); }
+#st-pop-x { position: absolute; top: -50px; right: 0; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.75);
+  background: #d62828 !important; color: #fff !important; box-shadow: 0 0 10px rgba(255,60,60,0.55); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+#st-pop-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#st-pop-pic { display: block; width: 100%; }
+#st-pop-pic.link { cursor: pointer; animation: stInvite 1.8s ease-in-out infinite; }
+@keyframes stInvite { 0%,100% { filter: drop-shadow(0 0 6px rgba(255,224,0,0.35)); } 50% { filter: drop-shadow(0 0 16px rgba(255,224,0,0.8)); } }
+#st-pop-note { margin-top: 18px; max-width: 520px; text-align: center; font-family: 'Crimson Pro', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: rgba(255,245,220,0.85); }
+#st-pop-note b { font-style: normal; font-weight: 600; color: #FFE000; }
+#st-pop-sub { margin-top: 8px; text-align: center; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); }
 #st-more { display: none; }
 body.st-canvas-more .sp-more:not(#st-more) { display: none !important; }
 body.st-canvas-more #st-more { display: flex; }
@@ -100,27 +84,12 @@ body.st-canvas-more #st-more { display: flex; }
     <span id="zoom-label">100%</span>
     <button onclick="zoom(0.15)">＋</button>
     <button onclick="resetView()">⊡ Fit</button>
-    <div id="mag-btn" onclick="toggleMag()">
-      <span id="mag-icon">🔍</span>
-      <span id="mag-label">Off</span>
-    </div>
   </div>
   <div id="wrap">
     <div id="canvas"><svg id="diagram"></svg></div>
   </div>
   <div class="sp-footer" data-stat="visits_structure"></div>
 </div>
-<div id="mag-modal-backdrop">
-  <div id="mag-modal">
-    <h3>🔍 Magnifier Mode</h3>
-    <p>Click any button to magnify it to ⅓ of your screen.<br>
-       Click the same button again to close the magnified view.<br>
-       If the button has a link, click the magnified image to open it.</p>
-    <label><input type="checkbox" id="mag-no-remind"> Do not remind me again</label>
-    <button onclick="closeMagModal()">Got it — Close</button>
-  </div>
-</div>
-
 <script>
 // Hooks that the shared core may call (this page has no login)
 function applyTierGating() {} function applyFsSubscriberGating() {} function guestLogin() {} function showIdInput() {} function loginWithId() {}
@@ -592,6 +561,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   const svg    = document.getElementById('diagram');
   let scale = 1, tx = 0, ty = 0;
   let dragging = false, startX, startY, startTx, startTy;
+  let dragMoved = false;
 
   function applyTransform() {
     // Use integer pixel values for translation to prevent sub-pixel SVG rendering
@@ -696,215 +666,80 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   }, { passive: false });
   wrap.addEventListener('touchend', () => {
     dragging = false; lastDist = null;
-    // Hide any hover overlay on touch end (fixes rogue floating overlay on mobile)
-    if (hoverOverlay) { hoverOverlay.style.opacity = '0'; hoverOverlay.style.pointerEvents = 'none'; }
   });
 
   // Mouse drag pan
   wrap.addEventListener('mousedown', e => {
-    dragging = true; wrap.classList.add('grabbing');
+    dragging = true; dragMoved = false; wrap.classList.add('grabbing');
     startX = e.clientX; startY = e.clientY; startTx = tx; startTy = ty;
   });
   window.addEventListener('mousemove', e => {
     if (!dragging) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) dragMoved = true;
     tx = startTx + e.clientX - startX;
     ty = startTy + e.clientY - startY;
     applyTransform();
   });
-  window.addEventListener('mouseup', () => { dragging = false; wrap.classList.remove('grabbing'); });
+  window.addEventListener('mouseup', () => { dragging = false; wrap.classList.remove('grabbing'); setTimeout(() => { dragMoved = false; }, 0); });
 
   // Initial fit
   fitToScreen();
 
 
-  // ── Magnifier mode ──
-  let magMode = false;
-  let magOpen = false;
-  let magNode = null;
-
-  // ── Mag mode hint ──
-  window.toggleMag = function() {
-    magMode = !magMode;
-    document.getElementById('mag-btn').classList.toggle('active', magMode);
-    document.getElementById('mag-label').textContent = magMode ? 'On' : 'Off';
-    if (magMode) {
-      // Show modal unless user ticked "do not remind"
-      const noRemind = localStorage.getItem('magNoRemind') === '1';
-      if (!noRemind) {
-        document.getElementById('mag-modal-backdrop').classList.add('show');
-      }
-    } else {
-      closeMag();
-    }
-  };
-
-  window.closeMagModal = function() {
-    if (document.getElementById('mag-no-remind').checked) {
-      try { localStorage.setItem('magNoRemind','1'); } catch(e) {}
-    }
-    document.getElementById('mag-modal-backdrop').classList.remove('show');
-  };
-
-  // ── Blur backdrop ──
-  const blurOverlay = document.createElement('div');
-  blurOverlay.style.cssText = `position:fixed;inset:0;z-index:9990;
-    backdrop-filter:blur(7px);background:rgba(2,3,24,0.6);
-    pointer-events:none;opacity:0;transition:opacity 0.2s ease;`;
-  document.body.appendChild(blurOverlay);
-
-  // ── Magnifier panel ──
-  const magPanel = document.createElement('div');
-  magPanel.style.cssText = `position:fixed;z-index:9999;opacity:0;pointer-events:none;
-    transition:opacity 0.2s ease;background:transparent;overflow:visible;`;
-  document.body.appendChild(magPanel);
-
-  // ── "Click to open" label ──
-  const clickLabel = document.createElement('div');
-  clickLabel.style.cssText = `position:fixed;z-index:10000;pointer-events:none;opacity:0;
-    color:#FFE000;font-family:'Cinzel',serif;font-size:13px;font-weight:600;
-    text-shadow:0 0 10px #FFE000,0 0 20px #FFE000;text-align:center;
-    transition:opacity 0.15s ease;`;
-  document.body.appendChild(clickLabel);
-
+  // ── Pop-up: pressing a box shows it large; pressing the large picture opens its link ──
   function buildMiniSvg(g, dispW, dispH) {
     const svgEl  = document.getElementById('diagram');
     const PAD    = 16;
-    // Use only the main box bbox — exclude gate text by using box dimensions directly
-    const nodeId = g.getAttribute('data-node');
-    const n      = MAP[nodeId];
-    const bx     = n.x - PAD;
-    const by     = n.cy - n.boxH/2 - PAD;
-    const bw     = n.boxW + PAD*2;
-    const bh     = n.boxH + PAD*2;
-
+    const n      = MAP[g.getAttribute('data-node')];
+    const bx = n.x - PAD, by = n.cy - n.boxH/2 - PAD, bw = n.boxW + PAD*2, bh = n.boxH + PAD*2;
     const miniSvg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    miniSvg.setAttribute('width',  dispW);
-    miniSvg.setAttribute('height', dispH);
     miniSvg.setAttribute('viewBox', `${bx} ${by} ${bw} ${bh}`);
-    miniSvg.style.cssText = 'display:block;overflow:visible;background:transparent;';
-
+    miniSvg.style.cssText = 'display:block;overflow:visible;background:transparent;width:100%;height:auto;';
+    miniSvg.style.aspectRatio = bw + ' / ' + bh;
     const origDefs = svgEl.querySelector('defs');
     if (origDefs) miniSvg.appendChild(origDefs.cloneNode(true));
-
     const clone = g.cloneNode(true);
-    clone.removeAttribute('class');
-    clone.removeAttribute('style');
-    clone.setAttribute('opacity','1');
-    // Remove gate text from clone (last text child that contains 🔒)
-    Array.from(clone.querySelectorAll('text')).forEach(t => {
-      if (t.textContent.includes('🔒')) t.remove();
-    });
+    clone.removeAttribute('class'); clone.removeAttribute('style'); clone.setAttribute('opacity','1');
+    Array.from(clone.querySelectorAll('text')).forEach(t => { if (t.textContent.includes('🔒')) t.remove(); });
     miniSvg.appendChild(clone);
     return miniSvg;
   }
 
-  function openMag(g) {
-    const hasUrl      = !!g.dataset.url;
-    const nodeId      = g.getAttribute('data-node');
-    const n           = MAP[nodeId];
-    const t           = TYPE[n.type] || TYPE['Screen'];
-    const borderColor = t.border;
-
-    const magW = Math.round(window.innerWidth  / 3);
-    const magH = Math.round(window.innerHeight / 3);
-    const magL = Math.round((window.innerWidth  - magW) / 2);
-    const magT = Math.round((window.innerHeight - magH) / 2) - 30;
-
-    magPanel.innerHTML = '';
-    magPanel.style.width  = magW + 'px';
-    magPanel.style.height = magH + 'px';
-    magPanel.style.left   = magL + 'px';
-    magPanel.style.top    = magT + 'px';
-    magPanel.style.boxShadow  = 'none';
-    magPanel.style.borderRadius = '0';
-    magPanel.style.overflow   = 'visible';
-    magPanel.appendChild(buildMiniSvg(g, magW, magH));
-    magPanel.style.opacity = '1';
-    magPanel.style.pointerEvents = hasUrl ? 'auto' : 'none';
-    magPanel.style.cursor = hasUrl ? 'pointer' : 'default';
-    // Single click on panel opens link — only set AFTER panel is shown
-    magPanel.onclick = hasUrl ? (e) => {
-      e.stopPropagation();
-      window.open(g.dataset.url, '_blank');
-    } : null;
-
-    blurOverlay.style.opacity = '1';
-    magOpen = true;
-    magNode = g;
-
-    if (hasUrl) {
-      clickLabel.textContent = '↗ Click to open';
-      clickLabel.style.left  = magL + 'px';
-      clickLabel.style.top   = (magT + magH + 14) + 'px';
-      clickLabel.style.width = magW + 'px';
-      clickLabel.style.opacity = '1';
-    }
+  const pop = document.createElement('div');
+  pop.id = 'st-pop';
+  pop.innerHTML = '<div id="st-pop-box"><button type="button" id="st-pop-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button><div id="st-pop-pic"></div></div><div id="st-pop-note"></div><div id="st-pop-sub"></div>';
+  document.body.appendChild(pop);
+  const popPic = pop.querySelector('#st-pop-pic'), popNote = pop.querySelector('#st-pop-note'), popSub = pop.querySelector('#st-pop-sub');
+  let popUrl = '';
+  function closePop() { pop.classList.remove('show'); popPic.innerHTML = ''; popUrl = ''; }
+  function openPop(g) {
+    const n = MAP[g.getAttribute('data-node')];
+    const live = n.url && n.status !== 'Soon';
+    popPic.innerHTML = ''; popPic.appendChild(buildMiniSvg(g));
+    popUrl = live ? n.url : '';
+    popPic.className = live ? 'link' : '';
+    const title = (n.name1 || n.id).replace(/\n/g, ' ');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    popNote.innerHTML = live ? 'Tap the picture above to open <b>' + esc(title) + '</b> in a new tab.'
+      : 'Coming soon — this one is not open yet.';
+    popSub.textContent = 'Tap ✕ or outside the picture to go back to the structure';
+    pop.classList.add('show');
   }
-
-  function closeMag() {
-    magPanel.style.opacity = '0';
-    magPanel.style.pointerEvents = 'none';
-    magPanel.onclick = null;
-    blurOverlay.style.opacity = '0';
-    clickLabel.style.opacity = '0';
-    magOpen = false;
-    magNode = null;
-  }
-
-  // ── Hover overlay (normal mode, linked nodes only) ──
-  const hoverOverlay = document.createElement('div');
-  hoverOverlay.style.cssText = `position:fixed;z-index:9995;opacity:0;pointer-events:none;
-    overflow:visible;transition:opacity 0.15s ease;background:transparent;
-    border:none;box-shadow:none;border-radius:0;`;
-  document.body.appendChild(hoverOverlay);
-
-  hoverOverlay.addEventListener('mouseleave', () => {
-    hoverOverlay.style.opacity = '0';
-    hoverOverlay.style.pointerEvents = 'none';
+  pop.addEventListener('click', e => {
+    if (popUrl && popPic.contains(e.target)) { window.open(popUrl, '_blank'); return; }
+    if (e.target.closest('#st-pop-x') || !e.target.closest('#st-pop-box')) closePop();
   });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
   // ── Wire up all nodes ──
   document.querySelectorAll('g[data-node]').forEach(g => {
-    const hasUrl = !!g.dataset.url;
-
-    if (hasUrl) {
-      g.addEventListener('mouseenter', () => {
-        if (magMode) return;
-        const bbox   = g.getBoundingClientRect();
-        const nodeId = g.getAttribute('data-node');
-        const n      = MAP[nodeId];
-        const t      = TYPE[n.type] || TYPE['Screen'];
-        const w = bbox.width, h = bbox.height;
-        // Position exactly over original, then scale from center
-        hoverOverlay.style.width           = w + 'px';
-        hoverOverlay.style.height          = h + 'px';
-        hoverOverlay.style.left            = bbox.left + 'px';
-        hoverOverlay.style.top             = bbox.top  + 'px';
-        hoverOverlay.style.transform       = 'scale(1.5)';
-        hoverOverlay.style.transformOrigin = 'center center';
-        hoverOverlay.style.filter          = 'none';
-        hoverOverlay.style.pointerEvents   = 'auto';
-        hoverOverlay.style.cursor          = 'pointer';
-        hoverOverlay.innerHTML = '';
-        hoverOverlay.appendChild(buildMiniSvg(g, w, h));
-        hoverOverlay.style.opacity = '1';
-        hoverOverlay.onclick = () => window.open(g.dataset.url, '_blank');
-      });
-      // No mouseleave on g — the scaled overlay covers g, causing spurious mouseleave + flicker.
-      // Only the overlay's own mouseleave (when mouse truly leaves the expanded area) hides it.
-    }
-
-    g.addEventListener('click', (e) => {
+    g.style.cursor = 'pointer';
+    g.addEventListener('click', e => {
       e.stopPropagation();
-      if (magMode) {
-        if (magOpen && magNode === g) { closeMag(); return; }
-        openMag(g);
-        return;
-      }
-      if (hasUrl) window.open(g.dataset.url, '_blank');
+      if (dragMoved) return;                       // it was a drag (pan), not a press
+      openPop(g);
     });
   });
-
 
   // ── Save: the floating camera (shared button) calls this. Downloads the whole diagram as one SVG, logos embedded so it also works offline ──
   function toDataUrl(u) {
@@ -935,12 +770,6 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   // the shared camera button: save the whole diagram instead of a photo of the screen
   window.spShotOverride = function () { window.exportSVG(); return true; };
 
-  // Click outside mag panel closes it
-  document.addEventListener('click', () => {
-    if (magMode && magOpen) closeMag();
-  });
-
-  wrap.addEventListener('wheel', closeMag, {passive:true});
 
 });
 })();
