@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SPGo Structure</title>
+<!-- The boxes (IDs, titles, links, logo images) live in structure.txt — edit that file, not this one. -->
 <meta property="og:title" content="SPGo 🧩 (full)">
 <meta property="og:image" content="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
 <meta property="og:type" content="website">
@@ -23,6 +24,8 @@ h1 { color: #CCFF00; font-size: 20px; letter-spacing: 0.2em; text-align: center;
 #legend { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 4px 40px 6px; }
 .leg { display: flex; align-items: center; gap: 6px; font-family: serif; font-size: 10px; color: rgba(255,255,255,0.5); }
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }
+#collapsible { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 4px 40px 6px; }
+#problems { position: relative; z-index: 20; background: #5a0010; color: #ffd6d6; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.6; padding: 10px 16px; border-bottom: 2px solid #ff5a6e; }
 #controls { text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center; gap: 10px; }
 #controls button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #ccc;
   font-family: 'Cinzel', serif; font-size: 12px; padding: 4px 14px; border-radius: 20px; cursor: pointer; }
@@ -92,6 +95,7 @@ svg { display: block; overflow: visible; }
   <h1>SPGo Structure</h1>
   <button id="collapse-btn" onclick="toggleHeader()">⌃ Hide</button>
   <div id="collapsible">
+    <div class="leg"><div class="sw" style="background:#000073;border-color:#00BFFF;"></div>Hub</div>
     <div class="leg"><div class="sw" style="background:#0CDD08;border-color:#09AA05;"></div>Portal</div>
     <div class="leg"><div class="sw" style="background:#E0B0FF;border-color:#8833CC;"></div>External Link</div>
     <div class="leg"><div class="sw" style="background:#00BFFF;border-color:#0090CC;"></div>In-app Tool</div>
@@ -110,10 +114,9 @@ svg { display: block; overflow: visible; }
   </div>
   
 <div style="text-align:center;margin-top:4px;padding-bottom:4px;">
-  <button id="export-btn" onclick="exportPNG()" style="background:rgba(255,220,0,0.12);border:1px solid rgba(255,220,0,0.35);color:#FFE000;font-family:'Cinzel',serif;font-size:11px;padding:3px 16px;border-radius:20px;cursor:pointer;">
+  <button id="export-btn" onclick="exportSVG()" style="background:rgba(255,220,0,0.12);border:1px solid rgba(255,220,0,0.35);color:#FFE000;font-family:'Cinzel',serif;font-size:11px;padding:3px 16px;border-radius:20px;cursor:pointer;">
     Save as SVG
   </button>
-</div>
 </div>
 </div>
 <div id="mag-modal-backdrop">
@@ -151,253 +154,89 @@ const GLOW_COLOR = 'rgba(200,220,255,0.6)';
 // Name 1 sizes: L0=30, L1=24, L2=20, L3=14, L4=9.5
 // Box sizes: L0=400×240, L1=400×240, L2=360×216, L3=300×180, L4=240×144
 
-const NODES = [
-  // ── L0 ──────────────────────────────────────────────────────────────────────
-  { id:'B0', emoji:'', name1:'Super Portal', name2:'Go 五', n2color:'#ccff00',
-    type:'Hub', status:'Live', gate:'', url:'https://sites.google.com/view/Superportalgo/',
-    boxW:400, boxH:240, idSize:24, name1Size:30, name2Size:50,
-    imgs:['https://i.postimg.cc/fRdF8YCj/Hibiscus_orange_5.png'],
-    children:['P1','H1','H2','P2','H5','E.S1'] },
+var NODES = [];
+var STRUCT_PROBLEMS = [];
 
-  // ── L1 ──────────────────────────────────────────────────────────────────────
-  { id:'P1', emoji:'📅', name1:'擇日 Date Selection', name2:'Ajisai', n2color:'#ccff01',
-    type:'Portal', status:'Live', gate:'', url:'',
-    boxW:450, boxH:240, idSize:18, name1Size:24, name2Size:40,
-    imgs:['https://i.postimg.cc/kD3H57dt/Ajisai-Portal-2Heads.png'],
-    children:['P1.T1','P1.T2','P1.T3','P1.T4','P1.T5','P1.S1','P1.S2','P1.S3'] },
-
-  { id:'H1', emoji:'', name1:'☯️ 奇門遁甲 QMDJ\n🔮 占卜  Divination', name2:'', n2color:'#ccff02',
-    type:'Hub', status:'Live', gate:'', url:'',
-    boxW:450, boxH:240, idSize:18, name1Size:24, name2Size:0,
-    imgs:['https://i.postimg.cc/SRYGBpwy/QMDJ-i-Botan.png','https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png'],
-    children:['H1.H1','H1.P1'] },
-
-  { id:'H2', emoji:'🎭', name1:'Individual Life Study', name2:'', n2color:'#ccff03',
-    type:'Hub', status:'Live', gate:'', url:'',
-    boxW:450, boxH:240, idSize:18, name1Size:24, name2Size:0,
-    imgs:['https://i.postimg.cc/TwN0qW23/Rose-Thao-Dien-Mam-03-26.png','https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png'],
-    children:['H2.H1','H2.P1'] },
-
-  { id:'P2', emoji:'🏘️', name1:'風水 Fengshui', name2:'', n2color:'#ccff04',
-    type:'Portal', status:'Live', gate:'', url:'',
-    boxW:450, boxH:240, idSize:18, name1Size:24, name2Size:0,
-    imgs:['https://i.postimg.cc/13SDRFLD/FS-i-Manju.png'],
-    children:['P2.T1','P2.T2','P2.T3','P2.S1','P2.S2','P2.S3','P2.S4','P2.S5','P2.S6'] },
-
-  { id:'H5', emoji:'☯', name1:'易經 Yi Jing', name2:'Tenjiku', n2color:'#ccff05',
-    type:'External Link', status:'Live', gate:'col M', url:'https://sites.google.com/view/yijingitenjiku',
-    boxW:450, boxH:240, idSize:18, name1Size:24, name2Size:40,
-    imgs:['https://i.postimg.cc/g0MQdmBz/Yijing-I-tenjiku.png'], children:[] },
-
-  { id:'E.S1', emoji:'👤', name1:'Personal Portal', name2:'Kuchinashi', n2color:'#ccff06',
-    type:'External Link', status:'Live', gate:'col C', url:'',
-    boxW:450, boxH:240, idSize:18, name1Size:24, name2Size:40,
-    imgs:['https://i.postimg.cc/qqwDTzrF/Kuchinashi.png'], children:[] },
-
-  // ── L2 — from B1.1 ──────────────────────────────────────────────────────────
-  { id:'P1.T1', emoji:'', name1:'Today Snapshot', name2:'', n2color:'#ccff07',
-    type:'In-app Tool', status:'Soon', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0, imgs:[], children:[] },
-
-  { id:'P1.T2', emoji:'🕒', name1:'Current Hour', name2:'', n2color:'#ccff08',
-    type:'In-app Tool', status:'Soon', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0, imgs:[], children:[] },
-
-  { id:'P1.T3', emoji:'⏳', name1:'FS Charts For DS', name2:'', n2color:'#ccff09',
-    type:'In-app Tool', status:'Soon', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0, imgs:[], children:[] },
-
-  { id:'P1.T4', emoji:'📅', name1:'Monthly Calendar', name2:'', n2color:'#ccff10',
-    type:'In-app Tool', status:'Live', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0, imgs:[], children:[] },
-
-  { id:'P1.T5', emoji:'💇🏻‍♀️', name1:'Tibetan Haircut Advice', name2:'', n2color:'#ccff11',
-    type:'In-app Tool', status:'Live', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0,
-    imgs:['https://i.postimg.cc/Jn0gckSD/Boddhisattva-cutting-hai.png'], children:[] },
-
-  { id:'P1.S1', emoji:'💠', name1:'DS (iii) Ajisai', name2:'', n2color:'#ccff12',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/dsiiiajisai',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0,
-    imgs:['https://i.postimg.cc/15ky2Vyf/ajisai-DS.png'], children:[] },
-
-  { id:'P1.S2', emoji:'〇', name1:'Auxiliary Stars', name2:'Sora', n2color:'#ccff13',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/auxiliarystarssora',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:[], children:[] },
-
-  { id:'P1.S3', emoji:'🔤', name1:'Chn (i)', name2:'Ginkgo', n2color:'#ccff14',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/chniginkgo',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/fRm85t91/Ginkgo-Chn-i.png'], children:[] },
-
-  // ── L2 — from B1.2 ──────────────────────────────────────────────────────────
-  { id:'H1.H1', emoji:'☯️', name1:'奇門遁甲 QMDJ', name2:'', n2color:'#ccff15',
-    type:'Hub', status:'Live', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0,
-    imgs:['https://i.postimg.cc/SRYGBpwy/QMDJ-i-Botan.png'],
-    children:['H1.H1.S1','H1.H1.S2','H1.H1.S3','H1.H1.S4','H1.H1.S5'] },
-
-  { id:'H1.P1', emoji:'🔮', name1:'占卜 Divination Portal', name2:'Tsutsuji', n2color:'#ccff16',
-    type:'Portal', status:'Live', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/Qd3Ts8C0/tsutsuji_2.png'],
-    children:['H1.P1.T1','H1.P1.T2','H1.P1.T3','H1.P1.T4','H1.P1.S1'] },
-
-  // ── L2 — from B1.3 ──────────────────────────────────────────────────────────
-  { id:'H2.H1', emoji:'🌹', name1:'八字 Bazi', name2:'Bara', n2color:'#ccff17',
-    type:'Hub', status:'Live', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/TwN0qW23/Rose-Thao-Dien-Mam-03-26.png'],
-    children:['H2.H1.P1','H2.H1.S1'] },
-
-  { id:'H2.P1', emoji:'🕉️', name1:'Vedic Portal', name2:'Fuki', n2color:'#ccff18',
-    type:'Portal', status:'Live', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png'],
-    children:['H2.P1.T1','H2.P1.T2','H2.P1.S1'] },
-
-  // ── L2 — from B1.4 ──────────────────────────────────────────────────────────
-  { id:'P2.T1', emoji:'🧭', name1:'House Facing Ruler', name2:'SK Finlay', n2color:'#ccff19',
-    type:'In-app Tool', status:'Live', gate:'col E', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33, imgs:[], children:[] },
-
-  { id:'P2.T2', emoji:'', name1:'Flying Stars Charts', name2:'', n2color:'#ccff20',
-    type:'In-app Tool', status:'Live', gate:'col E', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:0,
-    imgs:['https://i.postimg.cc/nr5T0JbR/2NW1-1.png'], children:[] },
-
-  { id:'P2.T3', emoji:'', name1:'FS Ready Reckoners', name2:'Ume', n2color:'#ccff21',
-    type:'In-app Tool', status:'Soon', gate:'', url:'',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/4ympFdWS/Ume-fsvii.png'], children:[] },
-
-  { id:'P2.S1', emoji:'', name1:'FS (i)', name2:'Maju', n2color:'#ccff22',
-    type:'External Link', status:'Live', gate:'col D', url:'https://sites.google.com/view/fsimanju',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/13SDRFLD/FS-i-Manju.png'], children:[] },
-
-  { id:'P2.S2', emoji:'', name1:'FS (ii)', name2:'Shage', n2color:'#ccff23',
-    type:'External Link', status:'Live', gate:'col E', url:'https://sites.google.com/view/fsiishage',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/VsSqKmq5/FS-ii-Shage.png'], children:[] },
-
-  { id:'P2.S3', emoji:'', name1:'FS (iii)', name2:'Higanbana', n2color:'#ccff24',
-    type:'External Link', status:'Live', gate:'col N', url:'https://sites.google.com/view/fsiiihiganbana',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/kG6tvH48/Higanbana.png'], children:[] },
-
-  { id:'P2.S4', emoji:'', name1:'FS (iv)', name2:'Kurinso', n2color:'#ccff25',
-    type:'External Link', status:'Live', gate:'col O', url:'https://sites.google.com/view/fsivkurinso',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/d0dgkQvX/Primula-white.png'], children:[] },
-
-  { id:'P2.S5', emoji:'', name1:'FS (v)', name2:'Sokei', n2color:'#ccff26',
-    type:'External Link', status:'Live', gate:'col D/E', url:'https://sites.google.com/view/fsvsokei',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/9M0MFXmG/FS-v-Sokei.png'], children:[] },
-
-  { id:'P2.S6', emoji:'', name1:'FS (vi)', name2:'Kuchinashi', n2color:'#ccff27',
-    type:'External Link', status:'Live', gate:'col D/E', url:'https://sites.google.com/view/fsvikuchinashi',
-    boxW:360, boxH:216, idSize:14, name1Size:20, name2Size:33,
-    imgs:['https://i.postimg.cc/qqwDTzrF/Kuchinashi.png'], children:[] },
-
-  // ── L3 — from B2.2.1 ────────────────────────────────────────────────────────
-  { id:'H1.H1.S1', emoji:'', name1:'QMDJ (i)', name2:'Botan', n2color:'#ccff28',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/qmdjibotan',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/SRYGBpwy/QMDJ-i-Botan.png'], children:[] },
-
-  { id:'H1.H1.S2', emoji:'', name1:'QMDJ (ii)', name2:'Take', n2color:'#ccff29',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/qmdjiitake',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23, imgs:[], children:[] },
-
-  { id:'H1.H1.S3', emoji:'', name1:'QMDJ (iii)', name2:'Shoubu', n2color:'#ccff30',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/qmdjiiishoubu',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/0ygb2Fbw/Iris-Shobu-logo-web.png'], children:[] },
-
-  { id:'H1.H1.S4', emoji:'', name1:'QMDJ (iv)', name2:'Tsubaki', n2color:'#ccff31',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/qmdjivtsubaki',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/vHr8vzQj/Tsubaki-3.png'], children:[] },
-
-  { id:'H1.H1.S5', emoji:'', name1:'QMDJ (v)', name2:'Mizuka', n2color:'#ccff32',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/qmdjvmizuka',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/15ybjZP5/Mizuka.png'], children:[] },
-
-  // ── L3 — from B2.2.2 ────────────────────────────────────────────────────────
-  { id:'H1.P1.T1', emoji:'🎲', name1:'Dice Roller', name2:'Saikoro', n2color:'#ccff33',
-    type:'In-app Tool', status:'Live', gate:'', url:'https://spgo5.github.io/Go5.DiceRoller/',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/2Sw1KPTF/2-d6.png'], children:[] },
-
-  { id:'H1.P1.T2', emoji:'🔮', name1:'觀音靈簽 Guan Yin Oracle', name2:'GYO', n2color:'#ccff34',
-    type:'In-app Tool', status:'Live', gate:'', url:'https://spgo5.github.io/Go5.GYO/',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/cLc0dSD1/Kwan-Yin.png'], children:[] },
-
-  { id:'H1.P1.T3', emoji:'🔮', name1:'郭璞數 Oracle', name2:'GFO', n2color:'#ccff35',
-    type:'In-app Tool', status:'Soon', gate:'', url:'https://spgo5.github.io/Go5.GFO/',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23, imgs:[], children:[] },
-
-  { id:'H1.P1.T4', emoji:'', name1:'Fortune Wheel', name2:'Fukubiki', n2color:'#ccff36',
-    type:'In-app Tool', status:'Soon', gate:'', url:'https://spgo5.github.io/Go5.FW/',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23, imgs:[], children:[] },
-
-  { id:'H1.P1.S1', emoji:'', name1:'Divination (i)', name2:'Tsutsuji', n2color:'#ccff37',
-    type:'External Link', status:'Live', gate:'', url:'https://sites.google.com/view/divinationitsutsuji',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png'], children:[] },
-
-  // ── L3 — from B2.3.1 ────────────────────────────────────────────────────────
-  { id:'H2.H1.P1', emoji:'', name1:'2Hs Subportal', name2:'Ran-Yuri', n2color:'#ccff38',
-    type:'Portal', status:'Live', gate:'', url:'https://spgo5.github.io/Go5.2Hs/',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/MZsnjcLC/Blue-Orchid-Web-Email.png','https://i.postimg.cc/K8kWmKK7/Kisuge-single-web-email.png'],
-    children:['H2.H1.P1.T1','H2.H1.P1.T2','H2.H1.P1.T3'] },
-
-  { id:'H2.H1.S1', emoji:'', name1:'Bazi (i)', name2:'Bara', n2color:'#ccff39',
-    type:'External Link', status:'Live', gate:'col G', url:'https://sites.google.com/view/baziibara',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/5NJLmvn2/bazi_i_Bara.png'], children:[] },
-
-  // ── L3 — from B2.3.2 ────────────────────────────────────────────────────────
-  { id:'H2.P1.T1', emoji:'', name1:'Divisional Chart Data', name2:'', n2color:'#ccff40',
-    type:'In-app Tool', status:'Live', gate:'col F', url:'',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:0,
-    imgs:['https://i.postimg.cc/bwm6CsPv/Fuki-1.png'], children:[] },
-
-  { id:'H2.P1.T2', emoji:'', name1:'Divisional Chart Images', name2:'', n2color:'#ccff41',
-    type:'In-app Tool', status:'Soon', gate:'', url:'',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:0, imgs:[], children:[] },
-
-  { id:'H2.P1.S1', emoji:'', name1:'VA (i)', name2:'Fuki', n2color:'#ccff42',
-    type:'External Link', status:'Live', gate:'col F', url:'',
-    boxW:300, boxH:180, idSize:10, name1Size:14, name2Size:23,
-    imgs:['https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png'], children:[] },
-
-  // ── L4 — from B3.3.1 ────────────────────────────────────────────────────────
-  { id:'H2.H1.P1.T1', emoji:'⚡', name1:'Quickly locate your 2Hs', name2:'', n2color:'#ccff43',
-    type:'Screen', status:'Live', gate:'', url:'',
-    boxW:240, boxH:144, idSize:7.5, name1Size:9.5, name2Size:0,
-    imgs:['https://i.postimg.cc/hvw4ZmWx/MOTH-orchid-WHITE-web-email.png'], children:[] },
-
-  { id:'H2.H1.P1.T2', emoji:'🔍', name1:'Find your 2Hs', name2:'', n2color:'#ccff44',
-    type:'Screen', status:'Live', gate:'', url:'',
-    boxW:240, boxH:144, idSize:7.5, name1Size:9.5, name2Size:0,
-    imgs:['https://i.postimg.cc/5tVbTphW/MOTH-orchid-pink-web-email.png'], children:[] },
-
-  { id:'H2.H1.P1.T3', emoji:'🗂️', name1:'Directory', name2:'', n2color:'#ccff45',
-    type:'External Link', status:'Live', gate:'Subscription', url:'',
-    boxW:240, boxH:144, idSize:7.5, name1Size:9.5, name2Size:0,
-    imgs:['https://i.postimg.cc/MZsnjcLC/Blue-Orchid-Web-Email.png'], children:[] },
+// ── LEVEL LOOK (box size + text sizes by level; change here only if you want a different look) ──
+const LEVELS = [
+  { boxW:400, boxH:240, idSize:24,  name1Size:30,  name2Size:50 },   // level 0
+  { boxW:450, boxH:240, idSize:18,  name1Size:24,  name2Size:40 },   // level 1
+  { boxW:360, boxH:216, idSize:14,  name1Size:20,  name2Size:33 },   // level 2
+  { boxW:300, boxH:180, idSize:10,  name1Size:14,  name2Size:23 },   // level 3
+  { boxW:240, boxH:144, idSize:7.5, name1Size:9.5, name2Size:16 },   // level 4 and deeper
 ];
 
+// ── READ structure.txt ──
+function parseStructure(text) {
+  const blocks = []; let cur = null;
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.replace(/^\uFEFF/, '').trim();
+    if (!line || line.charAt(0) === '#') return;
+    const m = line.match(/^\[(.+)\]$/);
+    if (m) { cur = { id: m[1].trim(), f: {}, imgs: [], line: i + 1 }; blocks.push(cur); return; }
+    const p = line.indexOf('|');
+    if (p < 0 || !cur) { STRUCT_PROBLEMS.push('Line ' + (i + 1) + ': cannot read "' + line.slice(0, 40) + '" (missing "|" or no [ID] above it)'); return; }
+    const k = line.slice(0, p).trim().toLowerCase(), v = line.slice(p + 1).trim();
+    if (k === 'image') { if (v) cur.imgs.push(v); } else cur.f[k] = v;
+  });
+  const TYPES = ['Hub', 'Portal', 'External Link', 'In-app Tool', 'Screen'];
+  const byId = {};
+  blocks.forEach(b => {
+    if (byId[b.id]) STRUCT_PROBLEMS.push('Line ' + b.line + ': the ID [' + b.id + '] is used twice');
+    byId[b.id] = b;
+  });
+  const nodes = [];
+  blocks.forEach(b => {
+    const f = b.f;
+    let type = TYPES.find(t => t.toLowerCase() === (f.type || '').toLowerCase());
+    if (!type) { STRUCT_PROBLEMS.push('Line ' + b.line + ' [' + b.id + ']: type "' + (f.type || '') + '" is not one of ' + TYPES.join(' / ')); type = 'Screen'; }
+    const status = /^soon$/i.test(f.status || '') ? 'Soon' : 'Live';
+    if (f.status && !/^(live|soon)$/i.test(f.status)) STRUCT_PROBLEMS.push('Line ' + b.line + ' [' + b.id + ']: status must be Live or Soon');
+    if (f.link && !/^https?:\/\//i.test(f.link)) STRUCT_PROBLEMS.push('Line ' + b.line + ' [' + b.id + ']: the link should start with https://');
+    b.imgs.forEach(u => { if (!/^https?:\/\//i.test(u)) STRUCT_PROBLEMS.push('Line ' + b.line + ' [' + b.id + ']: an image address should start with https://'); });
+    nodes.push({
+      id: b.id, shownId: f['shown id'] || b.id, parent: f.parent || '', emoji: f.emoji || '',
+      name1: (f.title || b.id).replace(/\\n/g, '\n'), name2: f.alias || '', n2color: f['alias color'] || '#ccff00',
+      type: type, status: status, gate: f.gate || '', url: f.link || '', imgs: b.imgs.slice(), children: []
+    });
+  });
+  const map = {}; nodes.forEach(n => { if (!map[n.id]) map[n.id] = n; });
+  const roots = [];
+  nodes.forEach(n => {
+    if (!n.parent) { roots.push(n); return; }
+    const p = map[n.parent];
+    if (!p) { STRUCT_PROBLEMS.push('[' + n.id + ']: parent "' + n.parent + '" does not exist (this box is hidden)'); n.orphan = true; return; }
+    if (p !== n) p.children.push(n.id);
+  });
+  if (roots.length !== 1) STRUCT_PROBLEMS.push('There must be exactly ONE box with no parent (the top box). Found ' + roots.length + '.');
+  // keep only boxes reachable from the root; compute level + sizes
+  const root = roots[0], keep = [];
+  (function walk(n, d, seen) {
+    if (seen.indexOf(n.id) >= 0) { STRUCT_PROBLEMS.push('[' + n.id + ']: parents form a loop'); return; }
+    const L = LEVELS[Math.min(d, LEVELS.length - 1)];
+    Object.assign(n, L); if (!n.name2) n.name2Size = 0;
+    keep.push(n); n.children = n.children.filter(c => !!map[c]);
+    n.children.forEach(c => walk(map[c], d + 1, seen.concat(n.id)));
+  })(root, 0, []);
+  nodes.forEach(n => { if (keep.indexOf(n) < 0 && !n.orphan && n !== root) STRUCT_PROBLEMS.push('[' + n.id + ']: not connected to the top box (hidden)'); });
+  return keep;
+}
+
+function showProblems() {
+  let box = document.getElementById('problems');
+  if (!STRUCT_PROBLEMS.length) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement('div'); box.id = 'problems'; document.body.insertBefore(box, document.body.firstChild); }
+  box.innerHTML = '<b>structure.txt needs attention:</b><br>' + STRUCT_PROBLEMS.map(s => '• ' + s.replace(/</g, '&lt;')).join('<br>');
+}
+
+function loadStructure() {
+  return fetch('structure.txt', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(t => { NODES = parseStructure(t); })
+    .catch(e => { STRUCT_PROBLEMS.push('structure.txt could not be loaded (' + e.message + '). It must sit in the same folder as index.html, on the website (not opened as a local file).'); NODES = []; });
+}
+
 // ── Build map ─────────────────────────────────────────────────────────────────
-const MAP = {};
-NODES.forEach(n => MAP[n.id] = n);
+var MAP = {};
 
 // ── Layout constants ──────────────────────────────────────────────────────────
 const COL_GAP  = 480;
@@ -436,15 +275,19 @@ function computeColX() {
 
 function flatten(id, arr=[]) { const n=MAP[id]; arr.push(n); (n.children||[]).forEach(c=>flatten(c,arr)); return arr; }
 
+// width estimate: Chinese / emoji characters are about twice as wide as Latin letters
+function textW(s, fontSize) {
+  let w = 0;
+  for (const ch of s) w += (ch.codePointAt(0) > 0x2E7F ? 1.0 : 0.58) * fontSize;
+  return w;
+}
 function wrapText(text, maxW, fontSize) {
-  const charW = fontSize * 0.58;
-  const max   = Math.floor(maxW / charW);
   const lines = [];
   text.split('\n').forEach(para => {
     let cur='';
     para.split(' ').forEach(w => {
       const t = cur ? cur+' '+w : w;
-      if (t.length > max && cur) { lines.push(cur); cur=w; } else cur=t;
+      if (textW(t, fontSize) > maxW && cur) { lines.push(cur); cur=w; } else cur=t;
     });
     if (cur) lines.push(cur);
   });
@@ -484,9 +327,12 @@ function wrapText(text, maxW, fontSize) {
   }
 
 function build() {
-  assignPos(MAP['B0'], PAD_Y, 0);
+  MAP = {}; NODES.forEach(n => MAP[n.id] = n);
+  if (!NODES.length) { document.getElementById('diagram').setAttribute('width', 10); document.getElementById('diagram').setAttribute('height', 10); return; }
+  const ROOT = NODES[0].id;
+  assignPos(MAP[ROOT], PAD_Y, 0);
   const totalW = computeColX();
-  const all    = flatten('B0');
+  const all    = flatten(ROOT);
   const totalH = Math.max(...all.map(n => n.cy + n.boxH/2 + (n.gate ? GATE_PAD:0))) + PAD_Y;
 
   const svg = document.getElementById('diagram');
@@ -602,7 +448,7 @@ function build() {
 
     const g = el('g', { opacity: soon ? '0.42' : '1', 'data-node': n.id });
 
-    if (n.url) {
+    if (n.url && !soon) {
       g.setAttribute('class', 'linked-node');
       g.setAttribute('data-url', n.url);
       g.setAttribute('style',
@@ -612,7 +458,7 @@ function build() {
     }
 
     // ── Ambient glow ring for linked nodes ──
-    if (n.url) {
+    if (n.url && !soon) {
       g.appendChild(el('rect', {
         x: nx-4, y: ny-4, width: n.boxW+8, height: n.boxH+8, rx: rx+4,
         fill: 'none', stroke: t.border, 'stroke-width': 3,
@@ -629,7 +475,7 @@ function build() {
     // ── Main box ──
     g.appendChild(el('rect', {
       x:nx, y:ny, width:n.boxW, height:n.boxH, rx,
-      fill: t.bg, stroke: t.border, 'stroke-width': n.url ? 2.5 : 1.5
+      fill: t.bg, stroke: t.border, 'stroke-width': (n.url && !soon) ? 2.5 : 1.5
     }));
 
     // ── Bevel shimmer ──
@@ -639,7 +485,7 @@ function build() {
     }));
 
     // ── ID ──
-    g.appendChild(txt(n.id, {
+    g.appendChild(txt(n.shownId || n.id, {
       x: nx+9, y: ny + n.idSize + 6,
       'font-family':'Cinzel, serif', 'font-size': n.idSize,
       fill: ID_COLOR, 'text-anchor':'start', 'pointer-events':'none'
@@ -728,7 +574,8 @@ function build() {
   });
 }
 
-document.fonts.ready.then(() => {
+Promise.all([document.fonts.ready, loadStructure()]).then(() => {
+  showProblems();
   build();
 
   // ── Pan & Zoom engine ────────────────────────────────────────────────────
@@ -1054,7 +901,7 @@ document.fonts.ready.then(() => {
   });
 
 
-  window.exportPNG = function() {
+  window.exportSVG = function() {
     var svgEl = document.getElementById('diagram');
     var svgW = parseFloat(svgEl.getAttribute('width'));
     var svgH = parseFloat(svgEl.getAttribute('height'));
