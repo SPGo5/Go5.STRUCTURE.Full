@@ -21,8 +21,14 @@
 <meta name="darkreader-lock">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #04042A; font-family: 'Cinzel', serif; overflow-x: hidden; }
-#screen-structure { padding: 0 !important; animation: none; background: #04042A; }
+html, body { height: 100%; background: #04042A; font-family: 'Cinzel', serif; overflow: hidden; }
+/* ANCHORED LAYOUT: top block (header, legend, zoom/fit) and footer never move; only the dark area between them (#wrap) holds the moving diagram */
+#screen-structure { padding: 0 !important; animation: none; background: #04042A; height: 100vh; height: 100svh; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+#screen-structure > .sp-header, #collapsible, #controls, #screen-structure > .sp-footer { flex: none; }
+#screen-structure > .sp-header { margin-bottom: 4px; }
+#screen-structure > .sp-footer { margin-top: 0; }
+#wrap-holder { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
 .leg { display: flex; align-items: center; gap: 6px; font-family: serif; font-size: 10px; color: rgba(255,255,255,0.5); }
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }
 #collapsible { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 4px 40px 6px; }
@@ -33,7 +39,7 @@ html, body { background: #04042A; font-family: 'Cinzel', serif; overflow-x: hidd
 #controls button:hover { background: rgba(255,255,255,0.16); }
 #zoom-label { color: rgba(255,255,255,0.4); font-size: 11px; min-width: 42px; text-align:center; }
 #wrap { position: relative; overflow: hidden; width: 100%;
-  height: 78vh; height: 78svh; min-height: 360px; cursor: grab; user-select: none;
+  height: 100%; cursor: grab; user-select: none;
   background: #020318;
   border-top: 1px solid rgba(100,120,255,0.15);
   border-bottom: 1px solid rgba(100,120,255,0.15); }
@@ -51,19 +57,16 @@ svg { display: block; overflow: visible; }
   #controls { gap: 10px; flex-wrap: wrap; }
 }
 #st-pop { position: fixed; inset: 0; z-index: 99990; display: none; flex-direction: column; align-items: center; justify-content: center;
-  background: rgba(2,3,24,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 64px 16px 24px; }
+  background: rgba(2,3,24,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 24px 16px; }
 #st-pop.show { display: flex; }
 #st-pop-box { position: relative; width: min(94vw, 620px); }
-#st-pop-x { position: absolute; top: -50px; right: 0; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.75);
-  background: #d62828 !important; color: #fff !important; box-shadow: 0 0 10px rgba(255,60,60,0.55); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
-#st-pop-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #st-pop-pic { display: block; width: 100%; }
 #st-pop-pic.link { cursor: pointer; animation: stInvite 1.8s ease-in-out infinite; }
 @keyframes stInvite { 0%,100% { filter: drop-shadow(0 0 6px rgba(255,224,0,0.35)); } 50% { filter: drop-shadow(0 0 16px rgba(255,224,0,0.8)); } }
 #st-pop-note { margin-top: 18px; max-width: 520px; text-align: center; font-family: 'Crimson Pro', serif; font-style: italic; font-size: 19px; line-height: 1.5; color: rgba(255,245,220,0.85); }
 #st-pop-note b { font-style: normal; font-weight: 600; color: #FFE000; }
 #st-pop-sub { margin-top: 8px; text-align: center; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); }
-#st-more { display: none; }
+#st-more { display: none; position: absolute; right: 12px; bottom: 14px; }
 body.st-canvas-more .sp-more:not(#st-more) { display: none !important; }
 body.st-canvas-more #st-more { display: flex; }
 </style>
@@ -85,8 +88,10 @@ body.st-canvas-more #st-more { display: flex; }
     <button onclick="zoom(0.15)">＋</button>
     <button onclick="resetView()">⊡ Fit</button>
   </div>
-  <div id="wrap">
-    <div id="canvas"><svg id="diagram"></svg></div>
+  <div id="wrap-holder">
+    <div id="wrap">
+      <div id="canvas"><svg id="diagram"></svg></div>
+    </div>
   </div>
   <div class="sp-footer" data-stat="visits_structure_full"></div>
 </div>
@@ -577,7 +582,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   const more = document.createElement('button');
   more.type = 'button'; more.id = 'st-more'; more.className = 'sp-more'; more.setAttribute('aria-label', 'Show what is below');
   more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>';
-  document.body.appendChild(more);
+  document.getElementById('wrap-holder').appendChild(more);
   function updateMore() {
     const svgH = parseFloat(svg.getAttribute('height')) || 0;
     const hidden = (svgH * scale + ty) - wrap.clientHeight;          // how much of the diagram is still below the visible frame
@@ -604,6 +609,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   }
 
   window.zoom = (delta) => {
+    userMoved = true;
     const wrapW = wrap.clientWidth, wrapH = wrap.clientHeight;
     const cx = wrapW / 2, cy = wrapH / 2;
     const newScale = Math.min(Math.max(scale + delta, 0.05), 4);
@@ -613,7 +619,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     applyTransform();
   };
 
-  window.resetView = fitToScreen;
+  window.resetView = () => { userMoved = false; fitToScreen(); };
 
   // Mouse wheel zoom
   wrap.addEventListener('wheel', e => {
@@ -682,6 +688,10 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   });
   window.addEventListener('mouseup', () => { dragging = false; wrap.classList.remove('grabbing'); setTimeout(() => { dragMoved = false; }, 0); });
 
+  // the layout settles after the footer / header images load, so keep re-fitting until the person moves or zooms the diagram
+  let userMoved = false;
+  ['wheel', 'touchstart', 'mousedown'].forEach(ev => wrap.addEventListener(ev, () => { userMoved = true; }, { passive: true }));
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!userMoved) fitToScreen(); else updateMore(); }).observe(wrap);
   // Initial fit
   fitToScreen();
 
@@ -707,7 +717,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
 
   const pop = document.createElement('div');
   pop.id = 'st-pop';
-  pop.innerHTML = '<div id="st-pop-box"><button type="button" id="st-pop-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button><div id="st-pop-pic"></div></div><div id="st-pop-note"></div><div id="st-pop-sub"></div>';
+  pop.innerHTML = '<div id="st-pop-box"><div id="st-pop-pic"></div></div><div id="st-pop-note"></div><div id="st-pop-sub"></div>';
   document.body.appendChild(pop);
   const popPic = pop.querySelector('#st-pop-pic'), popNote = pop.querySelector('#st-pop-note'), popSub = pop.querySelector('#st-pop-sub');
   let popUrl = '';
@@ -722,12 +732,12 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     popNote.innerHTML = live ? 'Tap the picture above to open <b>' + esc(title) + '</b> in a new tab.'
       : 'Coming soon — this one is not open yet.';
-    popSub.textContent = 'Tap ✕ or outside the picture to go back to the structure';
+    popSub.textContent = 'Tap anywhere outside the picture to close it and go back to the structure';
     pop.classList.add('show');
   }
   pop.addEventListener('click', e => {
     if (popUrl && popPic.contains(e.target)) { window.open(popUrl, '_blank'); return; }
-    if (e.target.closest('#st-pop-x') || !e.target.closest('#st-pop-box')) closePop();
+    if (!e.target.closest('#st-pop-box')) closePop();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
