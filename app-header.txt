@@ -7,4 +7,4 @@ logo | https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png
 sub | 
 # Optional: logo size. 1 = standard (fills the header). 0.67 = two-thirds, which leaves room so the logo's glow is not cut off at the edge.
 # Delete the line to go back to standard. Allowed: more than 0 and up to 1.5.
-logo-scale | 0.67
+logo-scale | 0.5
