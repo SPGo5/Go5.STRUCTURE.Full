@@ -8,8 +8,8 @@
   "background_color": "#04042A",
   "theme_color": "#04042A",
   "icons": [
-    { "src": "https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "https://i.postimg.cc/Hxg4F9F4/Go5-STRUCTURE-glow-yellow.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://i.postimg.cc/Hxg4F9F4/Go5-STRUCTURE-glow-yellow.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://i.postimg.cc/Hxg4F9F4/Go5-STRUCTURE-glow-yellow.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
