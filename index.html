@@ -26,14 +26,14 @@ html, body { height: 100%; background: #04042A; font-family: 'Cinzel', serif; ov
 #screen-structure { padding: 0 !important; animation: none; background: #04042A; height: 100vh; height: 100svh; min-height: 0; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
 #screen-structure > .sp-header, #collapsible, #controls, #screen-structure > .sp-footer { flex: none; }
-#screen-structure > .sp-header { margin-bottom: 4px; }
+#screen-structure > .sp-header { margin-bottom: var(--space-block); }   /* standard space between blocks (header / legend / zoom bar / diagram) */
 #screen-structure > .sp-footer { margin-top: 0; }
 #wrap-holder { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
 .leg { display: flex; align-items: center; gap: 6px; font-family: serif; font-size: 10px; color: rgba(255,255,255,0.5); }
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }
-#collapsible { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 4px 40px 6px; }
+#collapsible { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 0 var(--space-block-x); }
 #problems { position: relative; z-index: 20; background: #5a0010; color: #ffd6d6; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.6; padding: 10px 16px; border-bottom: 2px solid #ff5a6e; }
-#controls { text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+#controls { text-align: center; margin: var(--space-block) 0; display: flex; justify-content: center; align-items: center; gap: 10px; }
 #controls button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #ccc;
   font-family: 'Cinzel', serif; font-size: 12px; padding: 4px 14px; border-radius: 20px; cursor: pointer; }
 #controls button:hover { background: rgba(255,255,255,0.16); }
