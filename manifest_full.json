@@ -8,8 +8,8 @@
   "background_color": "#04042A",
   "theme_color": "#04042A",
   "icons": [
-    { "src": "https://i.postimg.cc/Hxg4F9F4/Go5-STRUCTURE-glow-yellow.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "https://i.postimg.cc/Hxg4F9F4/Go5-STRUCTURE-glow-yellow.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "https://i.postimg.cc/Hxg4F9F4/Go5-STRUCTURE-glow-yellow.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "https://i.postimg.cc/LsNZTrLY/Struture-w-Emoji-yellow-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://i.postimg.cc/6QYG0DnC/Struture-w-Emoji-yellow-512x512.png", "type": "image/png", "purpose": "any" },
+    { "src": "https://i.postimg.cc/6QYG0DnC/Struture-w-Emoji-yellow-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
