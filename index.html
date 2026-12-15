@@ -22,11 +22,15 @@
 <meta name="darkreader-lock">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { min-height: 100%; background: #04042A; font-family: 'Cinzel', serif; overflow-x: hidden; }
-/* LAYOUT: header on top as before; the diagram area fills the rest of the screen (#wrap-holder); the zoom buttons and the ℹ️ float; the footer is NOT fixed: it simply follows below the diagram (scroll down to see it) */
-#screen-structure { padding: 0 !important; animation: none; background: #04042A; min-height: 100svh; display: block; }
-#screen-structure > .sp-header { margin-bottom: var(--space-block); }
-#wrap-holder { position: relative; width: 100%; height: max(320px, calc(100svh - var(--st-top, 150px))); }
+html, body { height: 100%; background: #020318; font-family: 'Cinzel', serif; overflow: hidden; }
+/* LAYOUT: the black diagram area IS the whole screen (#wrap-holder, fixed). The header (title + logo) and the compact footer are FIXED too, but see-through: they float over the diagram and stay visible while it is moved.
+   The zoom buttons float under the camera button, ℹ️ is top-left (.sp-info-corner), Fit fits the diagram between the header and the footer. */
+#screen-structure { position: fixed !important; inset: 0; padding: 0 !important; margin: 0; animation: none; background: #020318 !important; display: block !important; overflow: hidden; }
+#screen-structure > .sp-header { position: fixed; top: 0; left: 0; right: 0; z-index: 30; margin: 0 !important; background: none !important; border: none !important; box-shadow: none !important; pointer-events: none; text-shadow: 0 1px 6px rgba(0,0,30,0.9); }
+#screen-structure > .sp-header * { pointer-events: none; }
+#wrap-holder { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+#screen-structure > .sp-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-width: none; margin: 0; padding: 4px 16px calc(6px + env(safe-area-inset-bottom, 0px)); background: none; pointer-events: none; }
+#screen-structure > .sp-footer img { pointer-events: auto; }
 .leg { display: flex; align-items: center; gap: 6px; font-family: serif; font-size: 10px; color: rgba(255,255,255,0.5); }
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }
 #problems { position: relative; z-index: 20; background: #5a0010; color: #ffd6d6; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.6; padding: 10px 16px; border-bottom: 2px solid #ff5a6e; }
@@ -35,15 +39,13 @@ html, body { min-height: 100%; background: #04042A; font-family: 'Cinzel', serif
 .st-btn { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(0,191,255,0.7); background: rgba(0,0,60,0.75) !important; color: #00BFFF !important; font-family: 'Cinzel', serif; font-size: 17px; line-height: 1; box-shadow: 0 0 10px rgba(0,191,255,0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .st-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #zoom-label { color: rgba(255,255,255,0.55); font-size: 10px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,40,0.9); }
-#st-info { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 9991; width: 38px; height: 38px; padding: 0; border: none; background: none; font-size: 24px; line-height: 1; cursor: pointer; filter: drop-shadow(0 1px 3px rgba(0,0,40,0.8)); }
+#st-info { width: 38px; height: 38px; padding: 0; border: none; background: none; font-size: 24px; line-height: 1; cursor: pointer; filter: drop-shadow(0 1px 3px rgba(0,0,40,0.8)); }
 .st-legend { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
 .st-legend .leg { font-family: var(--info-font, 'Inter', sans-serif); font-size: 14.5px; color: var(--info-color, #000073); gap: 12px; }
 .st-legend .sw { width: 26px; height: 15px; }
 #wrap { position: relative; overflow: hidden; width: 100%;
   height: 100%; cursor: grab; user-select: none;
-  background: #020318;
-  border-top: 1px solid rgba(100,120,255,0.15);
-  border-bottom: 1px solid rgba(100,120,255,0.15); }
+  background: #020318; }
 #wrap.grabbing { cursor: grabbing; }
 #canvas { transform-origin: 0 0; overflow: visible; }
 svg { display: block; overflow: visible; }
@@ -70,16 +72,16 @@ body.st-canvas-more #st-more { display: flex; }
   <div id="st-zoom">
     <button class="st-btn" type="button" onclick="zoom(0.15)" aria-label="Zoom in">＋</button>
     <button class="st-btn" type="button" onclick="zoom(-0.15)" aria-label="Zoom out">－</button>
-    <button class="st-btn" type="button" onclick="resetView()" aria-label="Fit the diagram to the screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
+    <button class="st-btn" type="button" onclick="resetView()" aria-label="Fit the diagram to the screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></button>
     <span id="zoom-label">100%</span>
   </div>
-  <button id="st-info" type="button" aria-label="Legend">ℹ️</button>
+  <button id="st-info" class="sp-info-corner" type="button" aria-label="Legend">ℹ️</button>
   <div id="wrap-holder">
     <div id="wrap">
       <div id="canvas"><svg id="diagram"></svg></div>
     </div>
   </div>
-  <div class="sp-footer" data-stat="visits_structure_full"></div>
+  <div class="sp-footer" data-footer="compact" data-stat="visits_structure_full"></div>
 </div>
 <script>
 // Hooks that the shared core may call (this page has no login)
@@ -585,11 +587,11 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   // the diagram area = the rest of the screen below the header; the zoom stack sits right under the camera button
   const holder = document.getElementById('wrap-holder'), zstack = document.getElementById('st-zoom');
   function layout() {
-    const top = Math.round(holder.getBoundingClientRect().top + window.scrollY);
-    if (String(top) !== holder.getAttribute('data-top')) { holder.setAttribute('data-top', String(top)); holder.style.setProperty('--st-top', top + 'px'); }
     const cam = document.querySelector('.sp-cam');
     if (cam && getComputedStyle(cam).display !== 'none') zstack.style.top = Math.round(cam.getBoundingClientRect().bottom + 8) + 'px';
   }
+  function padTop() { const h = document.querySelector('#screen-structure > .sp-header'); return h ? Math.ceil(h.getBoundingClientRect().bottom) + 6 : 0; }
+  function padBottom() { const f = document.querySelector('#screen-structure > .sp-footer'); return f ? Math.ceil(window.innerHeight - f.getBoundingClientRect().top) + 6 : 0; }
   layout(); setInterval(layout, 500); window.addEventListener('load', layout);
   document.getElementById('st-info').addEventListener('click', () => {
     const box = document.createElement('div'); box.className = 'st-legend';
@@ -606,9 +608,10 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     const svgH = parseFloat(svg.getAttribute('height')) || 6000;
     const wrapW = wrap.clientWidth;
     const wrapH = wrap.clientHeight;
-    scale = Math.min(wrapH / svgH, wrapW / svgW, 1);
+    const pt = padTop(), pb = padBottom(), availH = Math.max(120, wrapH - pt - pb);      // the diagram sits between the header and the footer
+    scale = Math.min(availH / svgH, wrapW / svgW, 1);
     tx = (wrapW - svgW * scale) / 2;
-    ty = 0;
+    ty = pt;
     applyTransform();
   }
 
