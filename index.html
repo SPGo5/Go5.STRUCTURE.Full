@@ -22,23 +22,23 @@
 <meta name="darkreader-lock">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #04042A; font-family: 'Cinzel', serif; overflow: hidden; }
-/* ANCHORED LAYOUT: top block (header, legend, zoom/fit) and footer never move; only the dark area between them (#wrap) holds the moving diagram */
-#screen-structure { padding: 0 !important; animation: none; background: #04042A; height: 100vh; height: 100svh; min-height: 0; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
-#screen-structure > .sp-header, #collapsible, #controls, #screen-structure > .sp-footer { flex: none; }
-#screen-structure > .sp-header { margin-bottom: var(--space-block); }   /* standard space between blocks (header / legend / zoom bar / diagram) */
-#screen-structure > .sp-footer { margin-top: 0; }
-#wrap-holder { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
+html, body { min-height: 100%; background: #04042A; font-family: 'Cinzel', serif; overflow-x: hidden; }
+/* LAYOUT: header on top as before; the diagram area fills the rest of the screen (#wrap-holder); the zoom buttons and the ℹ️ float; the footer is NOT fixed: it simply follows below the diagram (scroll down to see it) */
+#screen-structure { padding: 0 !important; animation: none; background: #04042A; min-height: 100svh; display: block; }
+#screen-structure > .sp-header { margin-bottom: var(--space-block); }
+#wrap-holder { position: relative; width: 100%; height: max(320px, calc(100svh - var(--st-top, 150px))); }
 .leg { display: flex; align-items: center; gap: 6px; font-family: serif; font-size: 10px; color: rgba(255,255,255,0.5); }
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }
-#collapsible { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding: 0 var(--space-block-x); }
 #problems { position: relative; z-index: 20; background: #5a0010; color: #ffd6d6; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.6; padding: 10px 16px; border-bottom: 2px solid #ff5a6e; }
-#controls { text-align: center; margin: var(--space-block) 0; display: flex; justify-content: center; align-items: center; gap: 10px; }
-#controls button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #ccc;
-  font-family: 'Cinzel', serif; font-size: 12px; padding: 4px 14px; border-radius: 20px; cursor: pointer; }
-#controls button:hover { background: rgba(255,255,255,0.16); }
-#zoom-label { color: rgba(255,255,255,0.4); font-size: 11px; min-width: 42px; text-align:center; }
+/* floating zoom stack (under the camera button) and ℹ️ (legend) */
+#st-zoom { position: fixed; right: 15px; top: 100px; z-index: 9991; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.st-btn { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(0,191,255,0.7); background: rgba(0,0,60,0.75) !important; color: #00BFFF !important; font-family: 'Cinzel', serif; font-size: 17px; line-height: 1; box-shadow: 0 0 10px rgba(0,191,255,0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.st-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#zoom-label { color: rgba(255,255,255,0.55); font-size: 10px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,40,0.9); }
+#st-info { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 9991; width: 38px; height: 38px; padding: 0; border: none; background: none; font-size: 24px; line-height: 1; cursor: pointer; filter: drop-shadow(0 1px 3px rgba(0,0,40,0.8)); }
+.st-legend { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.st-legend .leg { font-family: var(--info-font, 'Inter', sans-serif); font-size: 14.5px; color: var(--info-color, #000073); gap: 12px; }
+.st-legend .sw { width: 26px; height: 15px; }
 #wrap { position: relative; overflow: hidden; width: 100%;
   height: 100%; cursor: grab; user-select: none;
   background: #020318;
@@ -49,14 +49,6 @@ html, body { height: 100%; background: #04042A; font-family: 'Cinzel', serif; ov
 svg { display: block; overflow: visible; }
 
 
-/* ── Mobile ── */
-@media (max-width:768px) {
-  .leg { font-size: 13px; }
-  .sw { width: 20px; height: 13px; }
-  #controls button { font-size: 15px; padding: 6px 16px; }
-  #zoom-label { font-size: 15px; }
-  #controls { gap: 10px; flex-wrap: wrap; }
-}
 #st-pop { position: fixed; inset: 0; z-index: 99990; display: none; flex-direction: column; align-items: center; justify-content: center;
   background: rgba(2,3,24,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 24px 16px; }
 #st-pop.show { display: flex; }
@@ -67,7 +59,7 @@ svg { display: block; overflow: visible; }
 #st-pop-note { margin-top: 18px; max-width: 520px; }   /* look = .sp-hint */
 #st-pop-note b { font-style: normal; font-weight: 600; color: #FFE000; }
 #st-pop-sub { margin-top: 8px; }   /* look = .sp-hint */
-#st-more { display: none; position: absolute; right: 12px; bottom: 14px; }
+#st-more { display: none; position: absolute; right: 12px; bottom: 60px; }
 body.st-canvas-more .sp-more:not(#st-more) { display: none !important; }
 body.st-canvas-more #st-more { display: flex; }
 </style>
@@ -75,20 +67,13 @@ body.st-canvas-more #st-more { display: flex; }
 <body data-rail-solo>
 <div class="screen active" id="screen-structure" data-screen-name="Structure">
   <div class="sp-header" data-header="app-header.txt" data-name="SPGo Structure" data-logo="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png" data-sub=""></div>
-  <div id="collapsible">
-    <div class="leg"><div class="sw" style="background:#000073;border-color:#00BFFF;"></div>Hub</div>
-    <div class="leg"><div class="sw" style="background:#0CDD08;border-color:#09AA05;"></div>Portal</div>
-    <div class="leg"><div class="sw" style="background:#E0B0FF;border-color:#8833CC;"></div>External Link</div>
-    <div class="leg"><div class="sw" style="background:#00BFFF;border-color:#0090CC;"></div>In-app Tool</div>
-    <div class="leg"><div class="sw" style="background:#E8E8FF;border-color:#4455AA;"></div>Screen</div>
-    <div class="leg" style="opacity:.4;"><div class="sw" style="background:#bbb;border-color:#888;"></div>Soon</div>
-  </div>
-  <div id="controls">
-    <button onclick="zoom(-0.15)">－</button>
+  <div id="st-zoom">
+    <button class="st-btn" type="button" onclick="zoom(0.15)" aria-label="Zoom in">＋</button>
+    <button class="st-btn" type="button" onclick="zoom(-0.15)" aria-label="Zoom out">－</button>
+    <button class="st-btn" type="button" onclick="resetView()" aria-label="Fit the diagram to the screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
     <span id="zoom-label">100%</span>
-    <button onclick="zoom(0.15)">＋</button>
-    <button onclick="resetView()">⊡ Fit</button>
   </div>
+  <button id="st-info" type="button" aria-label="Legend">ℹ️</button>
   <div id="wrap-holder">
     <div id="wrap">
       <div id="canvas"><svg id="diagram"></svg></div>
@@ -597,7 +582,24 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     ty -= Math.min(hidden, Math.round(wrap.clientHeight * 0.7));
     applyTransform();
   });
-  window.addEventListener('resize', () => { fitToScreen(); });
+  // the diagram area = the rest of the screen below the header; the zoom stack sits right under the camera button
+  const holder = document.getElementById('wrap-holder'), zstack = document.getElementById('st-zoom');
+  function layout() {
+    const top = Math.round(holder.getBoundingClientRect().top + window.scrollY);
+    if (String(top) !== holder.getAttribute('data-top')) { holder.setAttribute('data-top', String(top)); holder.style.setProperty('--st-top', top + 'px'); }
+    const cam = document.querySelector('.sp-cam');
+    if (cam && getComputedStyle(cam).display !== 'none') zstack.style.top = Math.round(cam.getBoundingClientRect().bottom + 8) + 'px';
+  }
+  layout(); setInterval(layout, 500); window.addEventListener('load', layout);
+  document.getElementById('st-info').addEventListener('click', () => {
+    const box = document.createElement('div'); box.className = 'st-legend';
+    [['#000073','#00BFFF','Hub'],['#0CDD08','#09AA05','Portal'],['#E0B0FF','#8833CC','External Link'],['#00BFFF','#0090CC','In-app Tool'],['#E8E8FF','#4455AA','Screen'],['#bbb','#888','Soon']].forEach(r => {
+      const l = document.createElement('div'); l.className = 'leg'; if (r[2] === 'Soon') l.style.opacity = '.55';
+      const w = document.createElement('div'); w.className = 'sw'; w.style.background = r[0]; w.style.borderColor = r[1]; l.appendChild(w); l.appendChild(document.createTextNode(r[2])); box.appendChild(l);
+    });
+    const hint = ''; const b = (window.SPGo && SPGo.uiLoad ? SPGo.uiLoad() : Promise.resolve()).then(() => SPGo.info({ title: 'Legend', node: box, text: hint }));
+  });
+  window.addEventListener('resize', () => { layout(); fitToScreen(); });
 
   function fitToScreen() {
     const svgW = parseFloat(svg.getAttribute('width'))  || 2000;
