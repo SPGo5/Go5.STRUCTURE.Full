@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<!-- === FILE: Structure - full diagram  |  REPO: the FULL Structure repo  |  upload it as "index.html" in that repo === -->
+<!-- === FILE: Structure - drilldown diagram  |  REPO: the DRILLDOWN Structure repo  |  upload it as "index.html" in that repo === -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SPGo Structure</title>
-<!-- The boxes (IDs, titles, links, logo images) live in structure.txt — edit that file, not this one. -->
-<meta property="og:title" content="SPGo 🧩 (full)">
+<title>SPGo Structure, Drilldown</title>
+<!-- The boxes (IDs, titles, links, logo images) live in structure.txt — edit that file, not this one. Same file format as the Full page. -->
+<meta property="og:title" content="SPGo 🧩 (drilldown)">
 <meta property="og:image" content="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="512x512" href="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
 <meta name="theme-color" content="#04042A">
 <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SPGo 🧩 (full)">
+<meta name="apple-mobile-web-app-title" content="SPGo 🧩 (drilldown)">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest_full.json">
+<link rel="manifest" href="manifest_drilldown.json">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grey+Qo&family=Crimson+Pro:ital,wght@0,400;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
 <meta name="color-scheme" content="only light">
@@ -68,11 +68,13 @@ body.st-canvas-more #st-more { display: flex; }
 </head>
 <body data-rail-solo>
 <div class="screen sp-edge-free active" id="screen-structure" data-screen-name="Structure">
-  <div class="sp-header" data-header="app-header.txt" data-name="SPGo Structure" data-logo="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png" data-sub=""></div>
+  <div class="sp-header" data-header="app-header.txt" data-name="SPGo Structure" data-logo="https://i.postimg.cc/kXPFJh6w/Bussoge-twin.png" data-sub="Drilldown"></div>
   <div id="st-zoom">
     <button class="st-btn" type="button" onclick="zoom(0.15)" data-tip="zoom-in" aria-label="Zoom in">＋</button>
     <button class="st-btn" type="button" onclick="zoom(-0.15)" data-tip="zoom-out" aria-label="Zoom out">－</button>
     <button class="st-btn" type="button" onclick="resetView()" data-tip="fit" aria-label="Fit the diagram to the screen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></button>
+    <button class="st-btn" type="button" onclick="openAll()" data-tip="open-all" aria-label="Open every box">▾</button>
+    <button class="st-btn" type="button" onclick="resetOpen()" data-tip="close-all" aria-label="Back to the starting view">▴</button>
     <span id="zoom-label">100%</span>
   </div>
   <button id="st-info" class="sp-info-corner" type="button" aria-label="Legend">ℹ️</button>
@@ -188,9 +190,24 @@ function showProblems() {
   box.innerHTML = '<b>structure.txt needs attention:</b><br>' + STRUCT_PROBLEMS.map(s => '• ' + s.replace(/</g, '&lt;')).join('<br>');
 }
 
+// app-header.txt may also hold:   start-open | B0,H1      boxes that are open when the page starts (default: B0 only)
+//                                 structure-file | https://…/structure.txt   use the Full page's file, so one edit updates both pages (optional)
+var START_OPEN = ['B0'], SHARED_FILE = '';
+function readExtra() {
+  return fetch('app-header.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '').then(t => {
+    t.split(/\r?\n/).forEach(l => {
+      l = l.replace(/^\uFEFF/, '').trim(); if (!l || l.charAt(0) === '#') return;
+      const p = l.indexOf('|'); if (p < 0) return;
+      const k = l.slice(0, p).trim().toLowerCase(), v = l.slice(p + 1).trim();
+      if (k === 'start-open' && v) START_OPEN = v.split(',').map(s => s.trim()).filter(Boolean);
+      if (k === 'structure-file') SHARED_FILE = v;
+    });
+  });
+}
+function fetchText(u) { return fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); }
 function loadStructure() {
-  return fetch('structure.txt', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-    .then(t => { NODES = parseStructure(t); })
+  return readExtra().then(() => SHARED_FILE ? fetchText(SHARED_FILE).catch(() => fetchText('structure.txt')) : fetchText('structure.txt'))
+    .then(t => { NODES = parseStructure(t); NODES.forEach(n => { n.expanded = START_OPEN.indexOf(n.id) >= 0; }); if (NODES.length) NODES[0].expanded = NODES[0].expanded || START_OPEN.length === 0; START_OPEN.forEach(id => { if (!NODES.some(n => n.id === id)) STRUCT_PROBLEMS.push('app-header.txt: start-open "' + id + '" is not a box ID'); }); })
     .catch(e => { STRUCT_PROBLEMS.push('structure.txt could not be loaded (' + e.message + '). It must sit in the same folder as index.html, on the website (not opened as a local file).'); NODES = []; });
 }
 
@@ -205,10 +222,12 @@ const PAD_Y    = 60;
 const GATE_PAD = 18;
 
 function nodeH(n)    { return n.boxH + (n.gate ? GATE_PAD : 0); }
+// a box shows its children only while it is open
+function vkids(n) { return n.expanded && n.children ? n.children.filter(id => MAP[id]) : []; }
 function subtreeH(n) {
-  if (!n.children || n.children.length === 0) return nodeH(n);
-  const ch = n.children.reduce((s,id) => s + subtreeH(MAP[id]), 0)
-           + (n.children.length-1) * ROW_GAP;
+  const vc = vkids(n);
+  if (vc.length === 0) return nodeH(n);
+  const ch = vc.reduce((s,id) => s + subtreeH(MAP[id]), 0) + (vc.length-1) * ROW_GAP;
   return Math.max(nodeH(n), ch);
 }
 
@@ -216,23 +235,23 @@ function assignPos(n, topY, depth) {
   n.depth = depth;
   const sh = subtreeH(n);
   n.cy = topY + sh/2;
-  if (n.children && n.children.length > 0) {
-    const ch = n.children.reduce((s,id) => s + subtreeH(MAP[id]),0)
-             + (n.children.length-1)*ROW_GAP;
+  const vc = vkids(n);
+  if (vc.length > 0) {
+    const ch = vc.reduce((s,id) => s + subtreeH(MAP[id]),0) + (vc.length-1)*ROW_GAP;
     let y = topY + (sh-ch)/2;
-    n.children.forEach(id => { assignPos(MAP[id], y, depth+1); y += subtreeH(MAP[id])+ROW_GAP; });
+    vc.forEach(id => { assignPos(MAP[id], y, depth+1); y += subtreeH(MAP[id])+ROW_GAP; });
   }
 }
 
-function computeColX() {
-  const w = {}; NODES.forEach(n => { w[n.depth] = Math.max(w[n.depth]||0, n.boxW); });
+function computeColX(vis) {
+  const w = {}; vis.forEach(n => { w[n.depth] = Math.max(w[n.depth]||0, n.boxW); });
   const xs = {}; let x = PAD_X;
   for (let d=0; d<=Math.max(...Object.keys(w).map(Number)); d++) { xs[d]=x; x+=(w[d]||0)+COL_GAP; }
-  NODES.forEach(n => n.x = xs[n.depth]);
+  vis.forEach(n => n.x = xs[n.depth]);
   return x + PAD_X;
 }
 
-function flatten(id, arr=[]) { const n=MAP[id]; arr.push(n); (n.children||[]).forEach(c=>flatten(c,arr)); return arr; }
+function flatten(id, arr=[]) { const n=MAP[id]; arr.push(n); vkids(n).forEach(c=>flatten(c,arr)); return arr; }
 
 // width estimate: Chinese / emoji characters are about twice as wide as Latin letters
 function textW(s, fontSize) {
@@ -287,11 +306,12 @@ function wrapText(text, maxW, fontSize) {
 
 function build() {
   MAP = {}; NODES.forEach(n => MAP[n.id] = n);
+  document.getElementById('diagram').innerHTML = '';
   if (!NODES.length) { document.getElementById('diagram').setAttribute('width', 10); document.getElementById('diagram').setAttribute('height', 10); return; }
   const ROOT = NODES[0].id;
   assignPos(MAP[ROOT], PAD_Y, 0);
-  const totalW = computeColX();
   const all    = flatten(ROOT);
+  const totalW = computeColX(all);
   const totalH = Math.max(...all.map(n => n.cy + n.boxH/2 + (n.gate ? GATE_PAD:0))) + PAD_Y;
 
   const svg = document.getElementById('diagram');
@@ -368,7 +388,12 @@ function build() {
     const px = Math.round(n.x + n.boxW);
     const py = Math.round(n.cy);
     const mx = Math.round(px + COL_GAP / 2);
-    n.children.forEach(cid => {
+    if (!n.expanded) {          // closed box: short solid + dashed stub = "there is more here"
+      connGroup.appendChild(el('line', { x1: px, y1: py, x2: px + 84, y2: py, stroke: 'rgba(255,200,60,0.85)', 'stroke-width': '2.5', 'vector-effect': 'non-scaling-stroke' }));
+      connGroup.appendChild(el('line', { x1: px + 84, y1: py, x2: px + 128, y2: py, stroke: 'rgba(255,200,60,0.55)', 'stroke-width': '2.5', 'stroke-dasharray': '7,5', 'vector-effect': 'non-scaling-stroke' }));
+      return;
+    }
+    vkids(n).forEach(cid => {
       const c = MAP[cid];
       const cx = Math.round(c.x);
       const cy = Math.round(c.cy);
@@ -442,6 +467,19 @@ function build() {
       x:nx+1, y:ny+1, width:n.boxW-2, height:n.boxH-2, rx: rx-1,
       fill: `url(#${shineId})`, 'pointer-events': 'none'
     }));
+
+    // ── open/closed marker + 🔍 view button (only boxes that have sub-boxes) ──
+    if (n.children && n.children.length) {
+      g.setAttribute('data-kids', n.children.length);
+      const mk = txt(n.expanded ? '▾' : '▸', { x: nx + n.boxW - 10, y: ny + Math.max(n.idSize, 10) + 8, 'font-family':'Arial', 'font-size': Math.max(n.idSize * 1.3, 14),
+        fill: 'rgba(255,255,255,0.8)', 'text-anchor':'end', 'pointer-events':'none', 'class':'dd-ui' });
+      g.appendChild(mk);
+      const r = Math.max(13, n.idSize + 4);
+      const vb = el('g', { 'class': 'dd-ui dd-view', 'data-view': n.id, style: 'cursor:pointer;' });
+      vb.appendChild(el('circle', { cx: nx + n.boxW - r - 10, cy: ny + n.boxH - r - 10, r: r, fill: 'rgba(0,0,0,0.6)', stroke: 'rgba(255,255,255,0.75)', 'stroke-width': 1.5 }));
+      vb.appendChild(txt('🔍', { x: nx + n.boxW - r - 10, y: ny + n.boxH - r - 10 + r * 0.38, 'font-size': r * 1.05, 'text-anchor':'middle', 'pointer-events':'none' }));
+      g.appendChild(vb);
+    }
 
     // ── ID ──
     g.appendChild(txt(n.shownId || n.id, {
@@ -600,7 +638,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
       const l = document.createElement('div'); l.className = 'leg'; if (r[2] === 'Soon') l.style.opacity = '.55';
       const w = document.createElement('div'); w.className = 'sw'; w.style.background = r[0]; w.style.borderColor = r[1]; l.appendChild(w); l.appendChild(document.createTextNode(r[2])); box.appendChild(l);
     });
-    const hint = ''; const b = (window.SPGo && SPGo.uiLoad ? SPGo.uiLoad() : Promise.resolve()).then(() => SPGo.info({ title: 'Legend', node: box, text: hint }));
+    const hint = 'Tap a ▸ box to open it · tap 🔍 to view a box large'; const b = (window.SPGo && SPGo.uiLoad ? SPGo.uiLoad() : Promise.resolve()).then(() => SPGo.info({ title: 'Legend', node: box, text: hint }));
   });
   window.addEventListener('resize', () => { layout(); fitToScreen(); });
 
@@ -719,6 +757,7 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     const clone = g.cloneNode(true);
     clone.removeAttribute('class'); clone.removeAttribute('style'); clone.setAttribute('opacity','1');
     Array.from(clone.querySelectorAll('text')).forEach(t => { if (t.textContent.includes('🔒')) t.remove(); });
+    Array.from(clone.querySelectorAll('.dd-ui')).forEach(e => e.remove());
     miniSvg.appendChild(clone);
     return miniSvg;
   }
@@ -739,7 +778,8 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
     const title = (n.name1 || n.id).replace(/\n/g, ' ');
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     popNote.innerHTML = live ? 'Tap the picture above to open <b>' + esc(title) + '</b> in a new tab.'
-      : 'Coming soon — this one is not open yet.';
+      : (n.children && n.children.length && n.status !== 'Soon') ? 'This box has no link of its own — it groups the boxes under it.' : 'Coming soon — this one is not open yet.';
+    if (n.children && n.children.length) popNote.innerHTML += '<br><span style="font-size:16px;opacity:.85">It holds ' + n.children.length + ' sub-box' + (n.children.length > 1 ? 'es' : '') + ' — close this and tap the box itself to show or hide them.</span>';
     popSub.textContent = 'Tap anywhere outside the picture to close it and go back to the structure';
     pop.classList.add('show');
   }
@@ -749,22 +789,50 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
-  // ── Wire up all nodes ──
-  document.querySelectorAll('g[data-node]').forEach(g => {
-    g.style.cursor = 'pointer';
-    g.addEventListener('click', e => {
-      e.stopPropagation();
-      if (dragMoved) return;                       // it was a drag (pan), not a press
-      openPop(g);
+  // ── Wire up all boxes (runs again after every open / close) ──
+  function wireNodes() {
+    document.querySelectorAll('g[data-node]').forEach(g => {
+      g.style.cursor = 'pointer';
+      const n = MAP[g.getAttribute('data-node')];
+      g.addEventListener('click', e => {
+        e.stopPropagation();
+        if (dragMoved) return;                       // it was a drag (pan), not a press
+        if (n.children && n.children.length) toggleNode(n); else openPop(g);
+      });
     });
-  });
+    document.querySelectorAll('g.dd-view').forEach(vb => {
+      vb.addEventListener('click', e => {
+        e.stopPropagation();
+        if (dragMoved) return;
+        openPop(document.querySelector('g[data-node="' + vb.getAttribute('data-view') + '"]'));
+      });
+    });
+  }
+
+  // ── Open / close ──
+  // fit = false keeps the box you pressed where it is on screen (used once you have zoomed or moved the diagram yourself)
+  function rebuild(anchor) {
+    let before = null;
+    if (anchor && userMoved) before = { id: anchor.id, sx: anchor.x * scale + tx, sy: anchor.cy * scale + ty };
+    build(); wireNodes();
+    if (before) { const n = MAP[before.id]; tx = before.sx - n.x * scale; ty = before.sy - n.cy * scale; applyTransform(); }
+    else fitToScreen();
+  }
+  function toggleNode(n) {
+    n.expanded = !n.expanded;
+    if (!n.expanded) (function shut(x) { (x.children || []).forEach(c => { if (MAP[c]) { MAP[c].expanded = false; shut(MAP[c]); } }); })(n);
+    rebuild(n);
+  }
+  window.openAll = function () { NODES.forEach(n => { n.expanded = true; }); userMoved = false; rebuild(); };
+  window.resetOpen = function () { NODES.forEach(n => { n.expanded = START_OPEN.indexOf(n.id) >= 0; }); userMoved = false; rebuild(); };
 
   // ── Save: the floating camera (shared button) calls this. Downloads the whole diagram as one SVG, logos embedded so it also works offline ──
   function toDataUrl(u) {
     return fetch(u, { mode: 'cors' }).then(r => r.blob()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => res(null); f.readAsDataURL(b); })).catch(() => null);
   }
   window.exportSVG = function() {
-    const svgEl = document.getElementById('diagram');
+    const svgEl = document.getElementById('diagram').cloneNode(true);
+    svgEl.querySelectorAll('.dd-ui').forEach(e => e.remove());
     const svgW = parseFloat(svgEl.getAttribute('width'));
     const svgH = parseFloat(svgEl.getAttribute('height'));
     let str = new XMLSerializer().serializeToString(svgEl);
@@ -780,13 +848,15 @@ Promise.all([document.fonts.ready, loadStructure()]).then(() => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       const t = new Date(), p2 = n => (n < 10 ? '0' : '') + n;
-      a.download = 'SPGo-Structure-' + t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + '-' + p2(t.getHours()) + p2(t.getMinutes()) + '.svg';
+      a.download = 'SPGo-Structure-Drilldown-' + t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + '-' + p2(t.getHours()) + p2(t.getMinutes()) + '.svg';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
   };
   // the shared camera button: save the whole diagram instead of a photo of the screen
   window.spShotOverride = function () { window.exportSVG(); return true; };
+
+  wireNodes();
 
 
 });
